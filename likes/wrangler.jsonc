@@ -1,0 +1,14 @@
+{
+  "name": "kuznec-likes",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "SITE_ORIGIN": "https://kuznec-engine.github.io" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kuznec-likes", "database_id": "90a50b1a-e681-4b95-b1f2-682c09ac9616" }
+  ],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "74392061", "simple": { "limit": 20, "period": 60 } }
+  ]
+}

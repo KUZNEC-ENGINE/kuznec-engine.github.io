@@ -90,4 +90,94 @@
       highlight(code, patterns.kova)
     }
   }
+  setupActions(document.querySelector('.article-actions'))
+
+  function setupActions(actions) {
+    const [likeLabel, shareLabel, linkCopied, linkLabel, retry, limited] = {
+      ru: ['Нравится', 'Поделиться', 'Ссылка скопирована', 'Ссылка на статью', 'Не удалось загрузить лайки. Попробуйте ещё раз.', 'Подождите минуту и попробуйте ещё раз.'],
+      en: ['Like', 'Share', 'Link copied', 'Article link', 'Could not load likes. Try again.', 'Wait a minute and try again.'],
+      'es-AR': ['Me gusta', 'Compartir', 'Enlace copiado', 'Enlace al artículo', 'No se pudieron cargar los Me gusta. Volvé a intentarlo.', 'Esperá un minuto y volvé a intentarlo.']
+    }[document.documentElement.lang]
+    const share = actions.querySelector('.share')
+    const like = actions.querySelector('.like')
+    const count = like.querySelector('span')
+    const status = actions.querySelector('[role=status]')
+    const link = actions.querySelector('input')
+    const url = location.origin + location.pathname
+    const title = document.querySelector('.reading h1').textContent
+    let timer
+    function message(text) {
+      clearTimeout(timer)
+      status.textContent = text
+      timer = setTimeout(() => { status.textContent = '' }, 3500)
+    }
+
+    share.querySelector('span').textContent = shareLabel
+    link.setAttribute('aria-label', linkLabel)
+    link.value = url
+    share.onclick = async () => {
+      link.hidden = true
+      if (navigator.share) {
+        try {
+          await navigator.share({title, url})
+          return
+        } catch (error) {
+          if (error.name === 'AbortError') return
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url)
+        message(linkCopied)
+      } catch {
+        link.hidden = false
+        link.select()
+      }
+    }
+    actions.hidden = false
+
+    const api = {
+      'http://127.0.0.1:3030': 'http://127.0.0.1:8787',
+      'https://kuznec-engine.github.io': 'https://kuznec-likes.usbashka.workers.dev'
+    }[location.origin]
+    if (!api) return
+    const slug = location.pathname.split('/').filter(Boolean).at(-1)
+    const key = 'kuznec-like:' + slug
+    const numbers = new Intl.NumberFormat(document.documentElement.lang)
+    like.title = likeLabel
+    let state, busy = false
+    async function sync(method = 'GET') {
+      if (busy) return
+      busy = true
+      like.setAttribute('aria-busy', 'true')
+      try {
+        let token = localStorage.getItem(key)
+        if (!token && method === 'PUT') {
+          token = crypto.randomUUID()
+          localStorage.setItem(key, token)
+        }
+        const response = await fetch(api + '/' + slug, {
+          method, headers:token ? {'X-Voter':token} : {},
+          credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)
+        })
+        if (!response.ok) throw response.status
+        const snapshot = await response.json()
+        if (!Number.isSafeInteger(snapshot.count) || snapshot.count < 0 ||
+            typeof snapshot.liked !== 'boolean') throw new Error('Invalid reaction state')
+        state = snapshot
+        like.setAttribute('aria-pressed', String(state.liked))
+        count.textContent = numbers.format(state.count)
+        like.setAttribute('aria-label', likeLabel + ' · ' + count.textContent)
+        like.hidden = false
+      } catch (error) {
+        if (method !== 'GET') message(error === 429 ? limited : retry)
+      } finally {
+        busy = false
+        like.removeAttribute('aria-busy')
+      }
+    }
+    like.onclick = () => sync(state.liked ? 'DELETE' : 'PUT')
+    window.addEventListener('pageshow', event => { if (event.persisted) sync() })
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync() })
+    sync()
+  }
 })()

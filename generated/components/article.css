@@ -45,3 +45,20 @@
 .syntax-literal, .syntax-argument { color:var(--code-value) }
 .syntax-string { color:var(--code-string) }
 .syntax-comment { color:var(--code-comment) }
+.article-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:32px }
+.article-actions button {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:44px; padding:0 16px; border:1px solid var(--rule); border-radius:24px;
+  color:var(--ink); background:var(--panel); font-size:15px; font-weight:700;
+}
+.article-actions svg { width:19px; height:19px }
+.article-actions button:hover, .article-actions .like[aria-pressed=true] {
+  border-color:var(--accent); color:var(--accent);
+}
+.article-actions .like { font-variant-numeric:tabular-nums; min-width:78px }
+.article-actions .like[aria-pressed=true] svg { fill:currentColor }
+.article-actions .like[aria-busy] { cursor:progress }
+.article-actions [role=status] { color:var(--muted); font-size:14px }
+.article-actions [role=status]:empty { display:none }
+.article-actions input { width:100%; border:1px solid var(--rule); border-radius:8px; padding:10px; background:var(--panel); color:var(--ink) }
+.article-actions:not([hidden]) + .pager { margin-top:28px }
