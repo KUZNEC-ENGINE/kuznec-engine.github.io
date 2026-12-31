@@ -23,6 +23,14 @@ December 29, 2026
 ### [Kova 0.3.3 speeds up programs and shrinks browser builds](/en/news/kova-0-3-3/)
 {/language}
 
+{engine}
+![](/kon.webp)
+
+December 28, 2026
+
+### [KON brings scenes and resources to a common format](/en/news/kon/)
+{/engine}
+
 {language}
 ![](/kova-0-3-2.webp)
 

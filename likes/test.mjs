@@ -14,6 +14,7 @@ async function request(method, token, article='sdl', site=origin) {
 
 assert.equal(await request('GET', a, 'sdl', 'https://example.org'), 403)
 assert.equal(await request('GET', a, 'missing'), 404)
+assert.ok(Number.isInteger((await request('GET', a, 'kon')).count))
 assert.equal(await request('OPTIONS'), 204)
 assert.equal(await request('PUT', 'invalid'), 400)
 assert.equal(await request('DELETE'), 400)

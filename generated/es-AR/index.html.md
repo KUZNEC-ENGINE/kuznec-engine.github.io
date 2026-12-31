@@ -29,6 +29,14 @@ KUZNEC es un motor de propósito general hecho con Kova y SDL3. Lo estamos crean
 ### [Kova 0.3.3 acelera los programas y reduce el tamaño de las versiones web](/es-AR/news/kova-0-3-3/)
 {/language}
 
+{engine}
+![](/kon.webp)
+
+28 de diciembre de 2026
+
+### [KON, un formato común para escenas y recursos](/es-AR/news/kon/)
+{/engine}
+
 {language}
 ![](/kova-0-3-2.webp)
 

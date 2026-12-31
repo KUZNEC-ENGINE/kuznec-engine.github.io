@@ -7,8 +7,8 @@ published: December 28, 2026
 iso: 2026-12-28
 prevurl: /en/news/sdl/
 prevtitle: KUZNEC will run on SDL3
-nexturl: /en/news/kova-0-3-3/
-nexttitle: Kova 0.3.3 speeds up programs and shrinks browser builds
+nexturl: /en/news/kon/
+nexttitle: KON brings scenes and resources to a common format
 ---
 {article}
 # Kova 0.3.2 brings suggestions to your editor

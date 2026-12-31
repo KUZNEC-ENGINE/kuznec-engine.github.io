@@ -23,6 +23,14 @@ description: Все публикации о движке KUZNEC, языке Kova
 ### [Kova 0.3.3 ускоряет программы и сокращает размер сборок для браузера](/news/kova-0-3-3/)
 {/language}
 
+{engine}
+![](/kon.webp)
+
+28 декабря 2026
+
+### [KON — формат сцен и ресурсов KUZNEC](/news/kon/)
+{/engine}
+
 {language}
 ![](/kova-0-3-2.webp)
 

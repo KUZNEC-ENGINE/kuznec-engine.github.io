@@ -5,8 +5,8 @@ description: A flat-grid Game of Life simulation went from 207.7 to 139.4 ms.
 tag: Language
 published: December 29, 2026
 iso: 2026-12-29
-prevurl: /en/news/kova-0-3-2/
-prevtitle: Kova 0.3.2 brings suggestions to your editor
+prevurl: /en/news/kon/
+prevtitle: KON brings scenes and resources to a common format
 nexturl: /en/news/kova-0-4-0/
 nexttitle: Kova 0.4.0 reaches iOS and Android
 ---

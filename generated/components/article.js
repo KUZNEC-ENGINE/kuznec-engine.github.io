@@ -31,6 +31,7 @@ function formatArticleNumber(value) {
   ).split(' '))
 
   const patterns = {
+    kon: /(?<comment>\/\/[^\n]*)|(?<string>"(?:\\.|[^"\\])*")|(?<key>[a-zA-Z_]\w*(?=\s*:))|(?<literal>\b(?:true|false|null)\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|(?<type>[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)*)/g,
     kova: /(?<comment>\/\/[^\n]*)|(?<string>r?"""[\s\S]*?"""|r##"[\s\S]*?"##|r#"[\s\S]*?"#|r?"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(?<literal>\b(?:true|false|null)\b|0[xX][\da-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?[\d_]+)?(?:ns|us|ms|min|s|h)?)|(?<word>[a-zA-Z_]\w*)|(?<operator>[-=+%!&|<>~^*/?.:]+)/g,
     sh: /(?<comment>#[^\n]*)|(?<string>"(?:\\.|[^"\\])*"|'[^']*')|(?<command>^[\t ]*[\w./-]+)|(?<option>--?[\w-]+)|(?<variable>\$\w+)|(?<operator>[=|&<>;]+)|(?<argument>[^\s"'=|&<>;]+)/gm,
     toml: /(?<comment>#[^\n]*)|(?<string>"(?:\\.|[^"\\])*"|'[^']*')|(?<section>^[\t ]*\[.+\])|(?<key>[\w.-]+(?=\s*=))|(?<literal>\b(?:true|false)\b|[+-]?\d[\d_]*(?:\.\d+)?)/gm
@@ -66,7 +67,7 @@ function formatArticleNumber(value) {
     }
   }
 
-  const names = {kova:'Kova', sh:'Shell', toml:'TOML'}
+  const names = {kon:'KON', kova:'Kova', sh:'Shell', toml:'TOML'}
   const [copy, copied, failed] = {
     ru: ['Скопировать код', 'Скопировано', 'Не удалось скопировать'],
     en: ['Copy code', 'Copied', 'Could not copy'],

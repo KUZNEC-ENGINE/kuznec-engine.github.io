@@ -1,5 +1,5 @@
 const articles = new Set([
-  'sdl', 'kova-0-1-0', 'kova-0-2-0', 'kova-0-3-0', 'kova-0-3-1',
+  'sdl', 'kon', 'kova-0-1-0', 'kova-0-2-0', 'kova-0-3-0', 'kova-0-3-1',
   'kova-0-3-2', 'kova-0-3-3', 'kova-0-4-0'
 ])
 

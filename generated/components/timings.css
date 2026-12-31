@@ -1,0 +1,21 @@
+.timings {
+  margin:28px 0; padding:6px 12px; border-radius:15px;
+  background:var(--panel); border:1px solid var(--rule);
+}
+.timings table { margin:0; table-layout:fixed }
+.timings :is(th,td) { padding:14px 16px; white-space:normal; line-height:1.4 }
+.timings :is(th,td):first-child { width:24%; font-weight:750; color:var(--ink) }
+.timings tbody tr:last-child td { border:none }
+.timings .duration { font-variant-numeric:tabular-nums }
+.duration::after {
+  content:""; display:block; height:10px; border-radius:4px; margin-top:7px;
+  background:linear-gradient(to right, var(--bar) var(--width), var(--rule) var(--width));
+}
+.timings tbody tr:nth-child(1) { --bar:var(--accent) }
+.timings tbody tr:nth-child(2) { --bar:var(--code-value) }
+.timings tbody tr:nth-child(3) { --bar:var(--code-type) }
+@media(max-width:600px) {
+  .timings { padding:4px 6px }
+  .timings :is(th,td) { padding:12px 5px; font-size:14px }
+  .timings :is(th,td):first-child { width:27% }
+}

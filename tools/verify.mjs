@@ -36,6 +36,10 @@ for (const file of html) {
 for(const prefix of prefixes){
   assert.match(await read(prefix+'index.html'),/<title>KUZNEC<\/title>/)
   for(const ext of ['html','md']){
+    const kon=await read(prefix+'news/kon/index.'+ext)
+    assert.ok(kon.includes('10\u200a000') && kon.includes('7.3979') && kon.includes('170.4120'),prefix+'kon')
+    assert.ok(!kon.includes('{timings}'))
+    if(ext==='html')assert.equal(kon.match(/class="timings"/g)?.length,2)
     const flight=await read(prefix+'news/sdl/index.'+ext)
     assert.ok(flight.includes('1\u200a276') && flight.includes('48\u200a600'),prefix+'sdl')
     const bench=await read(prefix+'news/kova-0-3-3/index.'+ext)
@@ -47,6 +51,9 @@ for(const prefix of prefixes){
   const routes=[...archive.matchAll(/<h3[^>]*><a href="([^"]+)"/g)].map(m=>m[1]).reverse()
   const files=html.filter(f=>f.startsWith(prefix+'news/')&&f!==index)
   assert.equal(routes.length,files.length)
+  const kon=routes.indexOf('/'+prefix+'news/kon/')
+  assert.equal(routes[kon-1],'/'+prefix+'news/kova-0-3-2/')
+  assert.equal(routes[kon+1],'/'+prefix+'news/kova-0-3-3/')
   assert.deepEqual(new Set(routes),new Set(files.map(f=>'/'+f.slice(0,-10))))
   let last=''
   for(const [i,url] of routes.entries()){

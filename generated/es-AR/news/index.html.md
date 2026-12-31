@@ -23,6 +23,14 @@ description: Todas las novedades del motor KUZNEC, el lenguaje Kova y la comunid
 ### [Kova 0.3.3 acelera los programas y reduce el tamaño de las versiones web](/es-AR/news/kova-0-3-3/)
 {/language}
 
+{engine}
+![](/kon.webp)
+
+28 de diciembre de 2026
+
+### [KON, un formato común para escenas y recursos](/es-AR/news/kon/)
+{/engine}
+
 {language}
 ![](/kova-0-3-2.webp)
 

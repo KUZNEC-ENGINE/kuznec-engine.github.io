@@ -5,8 +5,8 @@ description: Una simulación del Juego de la Vida en una grilla plana pasó de 2
 tag: Lenguaje
 published: 29 de diciembre de 2026
 iso: 2026-12-29
-prevurl: /es-AR/news/kova-0-3-2/
-prevtitle: Kova 0.3.2 suma sugerencias en el editor
+prevurl: /es-AR/news/kon/
+prevtitle: KON, un formato común para escenas y recursos
 nexturl: /es-AR/news/kova-0-4-0/
 nexttitle: Kova 0.4.0 llega a iOS y Android
 ---

@@ -5,8 +5,8 @@ description: В симуляции «Жизнь» на плоской сетке
 tag: Язык
 published: 29 декабря 2026
 iso: 2026-12-29
-prevurl: /news/kova-0-3-2/
-prevtitle: Kova 0.3.2 приносит подсказки в редактор кода
+prevurl: /news/kon/
+prevtitle: KON — формат сцен и ресурсов KUZNEC
 nexturl: /news/kova-0-4-0/
 nexttitle: Kova 0.4.0 выходит на iOS и Android
 ---

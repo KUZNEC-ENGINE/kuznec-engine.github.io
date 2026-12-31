@@ -21,7 +21,10 @@ function articleNumbers(markdown){
  })
 }
 // UTC publication times for entries sharing a calendar date.
-const times={'kova-0-3-0':'13:16:27','kova-0-3-1':'14:02:27',sdl:'17:02:11'}
+const times={
+ 'kova-0-3-0':'13:16:27','kova-0-3-1':'14:02:27',sdl:'17:02:11',
+ 'kova-0-3-2':'14:46:35',kon:'17:19:17'
+}
 const locales={
  ru:['Новости','Все публикации о движке KUZNEC, языке Kova и сообществе.'],
  en:['News','All updates on the KUZNEC engine, the Kova language and the community.'],
@@ -49,7 +52,7 @@ for(const [lang,[heading,description]] of Object.entries(locales)){
   const time=Date.parse(iso+'T'+(times[slug]||'00:00:00')+'Z')
   const title=text.match(/^# (.+)$/m)[1]
   const picture=text.match(/^!\[.*?\]\((.+?)\)/m)[1]
-  const type=slug==='sdl'?'engine':'language'
+  const type=release?'language':'engine'
   const url=prefix+'news/'+slug+'/'
   const card='{'+type+'}\n![]('+picture+')\n\n'+field(text,'published')+'\n\n### ['+title+']('+url+')\n{/'+type+'}'
   return {file,text,time,title,url,card}

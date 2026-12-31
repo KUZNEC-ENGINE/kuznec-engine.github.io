@@ -305,6 +305,66 @@ function life([a,b,c,d]){
  }
  return faces.sort((l,r)=>l.z-r.z).map(f=>f.svg).join('')
 }
+async function konCover(){
+ // A scene assembled from instances of the same low-poly pine.
+ const coral='#ff8567',mint='#73ffe1'
+ let s='<defs>'+gradient('sky',[[0,'#1b1638'],[1,'#090f23']])+
+  gradient('day',[[0,'#554483'],[.56,'#24345c'],[1,'#101427',0]],true)+
+  gradient('sun',[[0,'#fff9b4'],[.6,'#ffb96a'],[1,'#ff745a']])+
+  gradient('light',[[0,'#ff785a',.9],[1,'#ff7b5a',0]],true)+
+  gradient('ground',[[0,'#288e99'],[1,'#164261']])+'</defs>'
+ s+=rect(0,0,1120,560,0,'url(#sky)')+circle(782,266,552,'url(#day)')
+ for(let x=0;x<=1120;x+=40)for(let y=0;y<=560;y+=40)s+=circle(x,y,1.3,'#b3caff',.28)
+ for(const r of [268,303,391])s+=ring(783,278,r,'#aeabff',1,.21)
+ for(const [x,y] of [[566,145],[1016,226],[891,66],[626,225],[990,112],[487,372],[911,455],[671,75]]){
+  s+=group('translate('+x+' '+y+')',path('M0 -7L1 0L0 7L-1 0ZM-6 0H6','#ffd4af',1,.8,'#fff'))
+ }
+ s+=circle(875,161,187,'url(#light)')+ring(875,161,94,'#ffae79',1.5,.7)+circle(875,161,73,'url(#sun)')
+ const polygon=(points,fill,stroke=fill,sw=1)=>path('M'+pts(points)+'Z',stroke,sw,1,fill)
+ const iso=(u,v,h=0)=>[778+28*(u-v),326+13*(u+v)-h]
+ for(const z of [-47,-27,0]){
+  const face=[iso(-5,-5,z),iso(5,-5,z),iso(5,5,z),iso(-5,5,z)]
+  const edge=z===0?mint:z===-27?'#76aafa':'#877ae8'
+  for(const i of [1,2]){
+   const [a,b]=face.slice(i,i+2),base=p=>[p[0],p[1]+(z===0?17:8)]
+   s+=polygon([a,b,base(b),base(a)],i===1?'#111935':'#1c3252',edge,1)
+  }
+  s+=polygon(face,z===0?'url(#ground)':'#121f38',edge,2)
+ }
+ for(let n=-4;n<=4;n++){
+  s+=path('M'+pts([iso(n,-5),iso(n,5)])+'M'+pts([iso(-5,n),iso(5,n)]),mint,1,.38)
+  for(let m=-4;m<=4;m++)s+=circle(...iso(n,m),1.9,mint,.75)
+ }
+ const pine=(u,v,scale)=>{
+  const [x,y]=iso(u,v)
+  const bright=['#b5ffe1','#5ce8b9','#22b8a6','#08768a','#104c69']
+  const dark=['#73deda','#30b2b6','#197b9e','#155378','#123857']
+  const c=u+v<0?dark:bright
+  let tree=polygon([[-12,-35],[12,-35],[12,0],[0,6],[-12,0]],'#482f42')
+  tree+=polygon([[0,-28],[12,-35],[12,0],[0,6]],'#ff955f')
+  for(let i=0;i<3;i++){
+   const w=65-i*13,b=-42-i*52,t=b-110+i*10
+   const base=[[-w,b],[-w*.38,b+14],[w*.31,b+17],[w,b-1]]
+   for(let j=0;j<3;j++)tree+=polygon([[0,t],base[j],base[j+1]],c[4-j])
+   tree+=polygon([[0,t],base[3],[w*.65,b-8]],c[0])
+   tree+=path('M0 '+t+'L'+pts([base[2]]),c[1],1.2,.7)
+  }
+  return group('translate('+x+' '+y+') scale('+scale+')',tree)
+ }
+ const trees=[[-3,-1,.67],[0,-3,.55],[-3,1,.88],[3,-2,.78],[0,1,1.19],[3,0,.49],[1,3,.54]]
+ for(const [u,v,k] of trees){
+  const [x,y]=iso(u,v)
+  s+=path('M'+x+' '+y+'l'+(-90*k)+' '+(26*k)+'l'+(56*k)+' '+(-4*k)+'Z','#113352',1,.72,'#113352')
+ }
+ for(const p of trees)s+=pine(...p)
+ for(const [u,v,k] of [[3,2,1],[3.6,1.6,.6],[2,4,.65],[-1,3,.84],[-1.4,3.8,.4],[1,-3,.7]]){
+  const [x,y]=iso(u,v)
+  s+=group('translate('+x+' '+y+') scale('+k+')',path('M-16 0L-9 -13L2 -18L14 -9L17 1L0 9Z','#366480',1,1,'#436591')+
+    path('M-9 -13L2 -18L14 -9L1 -5Z M1 -5V8L17 1L14 -9Z','#a5d4dd',1,1,'#b3e4eb'))
+ }
+ s+=label(250,321,120,'KON')+label(76,313,125,'{',coral,'Consolas')+label(425,313,125,'}',coral,'Consolas')
+ await render('kon',1120,560,s)
+}
 const series=[
  ['0.1.0',shatter,['#ff527d','#ffe2d9','#8e1940','#240e23']],
  ['0.2.0',bootstrap,['#ffaf34','#ffefae','#9a5223','#261a10']],
@@ -330,7 +390,9 @@ async function cover([v,draw,palette]){
  await render('kova-'+v.replaceAll('.','-'),1120,560,s)
 }
 ;(async()=>{
+ if(process.argv.includes('--kon'))return konCover()
  if(!process.argv.includes('--covers'))await landscape()
  seed=2175
  for(const entry of series)await cover(entry)
+ if(!process.argv.includes('--covers'))await konCover()
 })().catch(err=>{console.error(err);process.exitCode=1})
