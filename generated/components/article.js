@@ -104,7 +104,6 @@
     const status = actions.querySelector('[role=status]')
     const link = actions.querySelector('input')
     const url = location.origin + location.pathname
-    const title = document.querySelector('.reading h1').textContent
     let timer
     function message(text) {
       clearTimeout(timer)
@@ -117,19 +116,13 @@
     link.value = url
     share.onclick = async () => {
       link.hidden = true
-      if (navigator.share) {
-        try {
-          await navigator.share({title, url})
-          return
-        } catch (error) {
-          if (error.name === 'AbortError') return
-        }
-      }
+      status.textContent = ''
       try {
         await navigator.clipboard.writeText(url)
         message(linkCopied)
       } catch {
         link.hidden = false
+        link.focus()
         link.select()
       }
     }
