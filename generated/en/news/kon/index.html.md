@@ -1,4 +1,4 @@
-<!-- servakov: fdca1427d73b4a59bfa91c2de40582c3cd7b5d0679db94eae3b0182d49a448ac -->
+<!-- servakov: 2bb00a2f8f9315b7976492d2c0ec72834067e2e64fe1efe10e67e6dc83d7512b -->
 ---
 title: KON brings scenes and resources to a common format — KUZNEC
 description: KON 0.1.0 can preview complete objects as scene text arrives. We compare its performance with Godot TRES and TOML++.
@@ -56,6 +56,10 @@ As chunks arrive, the editor can pass the text accumulated so far to `kon::previ
 Version 0.1.0 parses the accumulated buffer again on every call and returns a snapshot of all complete objects. The editor should replace the previous snapshot, or each update would plant another copy of the same tree. It can keep the last valid preview on error and discard it on cancellation.
 
 Saving requires a strict parse of the entire document with `kon::parse`. Schema validation, resource resolution and applying changes to a running scene are still ahead of us in KUZNEC.
+
+{stream}
+Let’s grow the clearing to four pines, add some rocks and turn on the sunlight. In this demo, the code arrives one token at a time. The KON library, compiled for the browser, parses the text after each token.
+{/stream}
 
 ## How Godot handles the same scene
 

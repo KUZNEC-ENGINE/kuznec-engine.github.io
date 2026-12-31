@@ -1,0 +1,125 @@
+{{content}}
+<section class="stream" id="stream">
+  <div class="stream-panes">
+    <pre><code class="language-kon">Scene {
+  name: "Clearing",
+  entities: [
+    Entity {
+      id: "pine_01",
+      mesh: Resource("trees/pine.glb"),
+      position: Vec3(3.0, 0.0, 4.0),
+      scale: 1.18,
+    },
+    Entity {
+      id: "pine_02",
+      mesh: Resource("trees/pine.glb"),
+      position: Vec3(2.0, 0.0, 6.0),
+      scale: 0.77,
+    },
+    Entity {
+      id: "pine_03",
+      mesh: Resource("trees/pine.glb"),
+      position: Vec3(5.0, 0.0, 2.0),
+      scale: 0.95,
+    },
+    Entity {
+      id: "rocks",
+      mesh: Resource("rocks.glb"),
+      position: Vec3(6.0, 0.0, 4.0),
+      scale: 0.85,
+    },
+    Entity {
+      id: "pine_04",
+      mesh: Resource("trees/pine.glb"),
+      position: Vec3(5.0, 0.0, 7.0),
+      scale: 0.52,
+    },
+    Light {
+      id: "sun",
+      color: Color(1.0, 0.85, 0.6),
+      intensity: 3.0,
+    },
+  ],
+}</code></pre>
+    <div class="stream-scene" hidden>
+      <div class="stream-caption"><span></span><output></output></div>
+      <svg class="glade" viewBox="0 0 400 360" role="img">
+        <defs>
+          <linearGradient id="twilight" x2="0" y2="1">
+            <stop stop-color="#131833"/><stop offset=".5" stop-color="#394879"/><stop offset="1" stop-color="#161931"/>
+          </linearGradient>
+          <radialGradient id="dawn" cx=".75" cy=".35" r=".72">
+            <stop stop-color="#ffa955"/><stop offset=".34" stop-color="#da636b"/><stop offset=".68" stop-color="#69336d" stop-opacity=".6"/><stop offset="1" stop-color="#472951" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sunset" x2="0" y2="1">
+            <stop stop-color="#fffad0"/><stop offset=".6" stop-color="#ffce74"/><stop offset="1" stop-color="#ff8960"/>
+          </linearGradient>
+          <linearGradient id="meadow" x2="0" y2="1">
+            <stop stop-color="#3d918e"/><stop offset="1" stop-color="#13425b"/>
+          </linearGradient>
+          <pattern id="tiles" width="44" height="20" patternUnits="userSpaceOnUse" x="2">
+            <path d="M0 10 22 0 44 10 22 20Z" fill="none" stroke="#90ffee" stroke-width=".65" opacity=".53"/>
+            <circle cx="22" cy="0" r="1.6" fill="#b9fff4"/>
+          </pattern>
+          <g id="needles">
+            <path d="M0 -49 -33 0 -12 7 11 8 33 0Z" fill="#13858c"/>
+            <path d="M0 -49 -33 0 -12 7Z" fill="#094d65"/>
+            <path d="M0 -49 -12 7 11 8Z" fill="#08777b"/>
+            <path d="M0 -49 11 8 33 0Z" fill="#29bf9f"/>
+            <path d="M0 -49 24 2.8 33 0Z" fill="#a0ffe0"/>
+            <path d="M0 -49 -33 0 -20 -6Z" fill="#187588"/>
+          </g>
+          <g id="pine">
+            <path fill="#62374e" d="M-5 -32H5V0L0 3 -5 0Z"/><path fill="#ff996d" d="M0 -30H5V0L0 3Z"/>
+            <use href="#needles" transform="translate(0 -20) scale(1 1.18)"/>
+            <use href="#needles" transform="translate(0 -48) scale(.8 1.09)"/>
+            <use href="#needles" transform="translate(0 -73) scale(.57 1)"/>
+          </g>
+          <g id="stone">
+            <path d="M-23 0 -16 -18 3 -26 18 -15 23 0 1 10Z" fill="#59729a"/>
+            <path d="M-23 0 -16 -18 -3 -12 1 10Z" fill="#394972"/>
+            <path d="M-16 -18 3 -26 18 -15 -3 -12Z" fill="#bbdceb"/>
+            <path d="M-3 -12 18 -15 23 0 1 10Z" fill="#80a9c5"/>
+            <path d="M18 -15 23 0 12 5Z" fill="#e1e9e9"/>
+          </g>
+          <g id="rocks">
+            <use href="#stone"/>
+            <use href="#stone" transform="translate(21 7) scale(.56)"/>
+            <use href="#stone" transform="translate(-19 10) scale(.38)"/>
+          </g>
+        </defs>
+        <rect width="400" height="360" fill="url(#twilight)"/>
+        <g class="stars" fill="#fff5da"></g>
+        <g class="sun">
+          <rect width="400" height="360" fill="url(#dawn)"/>
+          <circle cx="307" cy="83" r="44" fill="url(#sunset)"/>
+          <g fill="none" stroke="#ffe2b5" stroke-width=".7" opacity=".6">
+            <circle cx="307" cy="83" r="57"/><circle cx="307" cy="83" r="81"/>
+          </g>
+        </g>
+        <path fill="#333967" opacity=".68" d="M0 91 19 113 37 92 64 132 81 116 122 149 155 108 208 162 231 127 252 144 287 98 317 132 369 73 400 113V360H0Z"/>
+        <path fill="#242c52" d="M0 120 18 143 53 119 95 166 130 148 193 181 246 141 259 155 293 130 320 151 360 112 381 138 400 123V360H0Z"/>
+        <path fill="#171c37" d="M0 152 67 179 82 174 160 219 221 202 282 214 341 160 354 168 400 143V360H0Z"/>
+        <ellipse cx="198" cy="305" rx="131" ry="32" fill="#0b1027" opacity=".64"/>
+        <g class="island">
+          <path fill="#17344c" stroke="#494f89" d="M24 230 200 310 376 230V254L200 334 24 254Z"/>
+          <path fill="#10223f" d="M24 230 200 310V334L24 254Z"/>
+          <path fill="none" stroke="#6b78bf" d="M24 247 200 327 376 247"/>
+          <path fill="#176377" d="M24 230 200 310 376 230V238L200 318 24 238Z"/>
+          <path fill="url(#meadow)" d="M24 230 200 150 376 230 200 310Z"/>
+          <path fill="url(#tiles)" stroke="#80efde" stroke-width="1.4" d="M24 230 200 150 376 230 200 310Z"/>
+          <g class="shadows" fill="#07263f" opacity=".61"></g>
+          <g class="props"></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="stream-controls" hidden>
+    <button class="stream-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4 19 12 6 20Z"/><path class="pause" d="M6 5H9V19H6ZM15 5H18V19H15Z"/></svg></button>
+    <button class="stream-restart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.8 7M4 4v6h6"/></svg></button>
+    <input type="range" min="0" value="0" step="1">
+    <span class="stream-pos"></span>
+    <button class="stream-step" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 15 12 6 19ZM18 5V19"/></svg></button>
+    <button class="stream-rate" type="button">1×</button>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-<!-- servakov: fdca1427d73b4a59bfa91c2de40582c3cd7b5d0679db94eae3b0182d49a448ac -->
+<!-- servakov: 2bb00a2f8f9315b7976492d2c0ec72834067e2e64fe1efe10e67e6dc83d7512b -->
 ---
 title: KON, un formato común para escenas y recursos — KUZNEC
 description: KON 0.1.0 permite ver objetos completos mientras llega el texto de la escena. Comparamos su rendimiento con Godot TRES y TOML++.
@@ -56,6 +56,10 @@ A medida que llegan fragmentos, el editor puede pasar el texto acumulado a `kon:
 La versión 0.1.0 vuelve a analizar todo el texto acumulado en cada llamada y devuelve una instantánea de los objetos completos. El editor debe reemplazar la vista previa anterior, o en cada actualización aparecería una copia más del mismo pino. Si hay un error, puede conservar la última vista válida. Si cancelás la operación, puede descartarla por completo.
 
 Antes de guardar hay que validar el documento entero con `kon::parse`. Todavía queda integrar en KUZNEC la validación del esquema, la resolución de referencias y la aplicación de los cambios a la escena.
+
+{stream}
+Sumemos tres pinos más al claro, agreguemos unas rocas y encendamos la luz del sol. En esta demo el código llega de a un token. La biblioteca KON, compilada para el navegador, analiza el texto cada vez que llega uno.
+{/stream}
 
 ## Cómo lo hace Godot
 

@@ -5,6 +5,21 @@ import {join,sep} from 'node:path'
 
 const root=fileURLToPath(new URL('../dist/public/',import.meta.url))
 const read=path=>readFile(join(root,path),'utf8')
+const {instantiate}=await import('../dist/public/kon/app.js')
+const konParser=await instantiate()
+const streamSample=page=>page.match(/id="stream"[\s\S]*?<code class="language-kon">([\s\S]*?)<\/code>/)[1]
+const scene=streamSample(await read('news/kon/index.html'))
+let buffer=''
+const ids=[]
+for(const token of scene.match(/\s*(?:"[^"]*"|\w+(?:\.\d+)?|\S)/g)){
+  buffer+=token
+  const frame=JSON.parse(konParser.snapshot(buffer))
+  if(token.trim()==='}' && buffer!==scene)ids.push(buffer.match(/id: "([^"]+)"/g).at(-1).split('"')[1])
+  assert.deepEqual(frame.items.map(item=>item.id),ids)
+  if(ids.length)assert.equal(frame.complete,buffer===scene)
+}
+assert.deepEqual(ids,['pine_01','pine_02','pine_03','rocks','pine_04','sun'])
+assert.equal(buffer,scene)
 const config=JSON.parse(await readFile(new URL('../servakov.json',import.meta.url),'utf8'))
 const prefixes=['',...config.languages.map(s=>s+'/')]
 const html=(await readdir(root,{recursive:true})).map(file=>file.split(sep).join('/')).filter(f=>f.endsWith('index.html'))
@@ -39,7 +54,10 @@ for(const prefix of prefixes){
     const kon=await read(prefix+'news/kon/index.'+ext)
     assert.ok(kon.includes('10\u200a000') && kon.includes('7.3979') && kon.includes('170.4120'),prefix+'kon')
     assert.ok(!kon.includes('{timings}'))
-    if(ext==='html')assert.equal(kon.match(/class="timings"/g)?.length,2)
+    if(ext==='html'){
+      assert.equal(kon.match(/class="timings"/g)?.length,2)
+      assert.equal(streamSample(kon),scene)
+    }
     const flight=await read(prefix+'news/sdl/index.'+ext)
     assert.ok(flight.includes('1\u200a276') && flight.includes('48\u200a600'),prefix+'sdl')
     const bench=await read(prefix+'news/kova-0-3-3/index.'+ext)

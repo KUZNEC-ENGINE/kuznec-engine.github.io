@@ -1,0 +1,62 @@
+import std::json
+import std::serde
+
+// The article's small scene schema. Mesh names are keys for local drawings.
+struct Prop implements serde::Serialize {
+    id: String #key("id"),
+    mesh: String #key("mesh"),
+    x: f64 #key("x"),
+    z: f64 #key("z"),
+    scale: f64 #key("scale"),
+}
+
+struct Frame implements serde::Serialize {
+    complete: bool #key("complete"),
+    items: List<Prop> #key("items"),
+}
+
+export js fn snapshot(source: String) String!ParseError {
+    let view: Preview = try preview(source, "entities")
+    var items = List<Prop>.new()
+    for item in view.items {
+        let doc: Document = try parse(item.text.clone())
+        let id: String = doc.string_at(doc.find(0, "id") ?? 0) ?? ""
+        let mesh: usize = doc.find(0, "mesh") ?? 0
+        let pos: usize = doc.find(0, "position") ?? 0
+        let scale: ?usize = doc.find(0, "scale")
+        var size: f64 = 1.0
+        if scale != null {
+            size = doc.node(scale).number
+        }
+        let tag: String = doc.raw(doc.node(0).token)
+        if tag == "Light" {
+            items->push(
+                Prop{
+                    id: own id,
+                    mesh: "Light",
+                    x: 0.0,
+                    z: 0.0,
+                    scale: doc.node(doc.find(0, "intensity") ?? 0).number,
+                },
+            )
+        } else if (
+            mesh > 0 && mesh + 1 < doc.node(mesh).next && pos > 0 && pos + 3 < doc.node(pos).next
+        ) {
+            items->push(
+                Prop{
+                    id: own id,
+                    mesh: doc.string_at(mesh + 1) ?? "",
+                    x: doc.node(pos + 1).number,
+                    z: doc.node(pos + 3).number,
+                    scale: size,
+                },
+            )
+        }
+    }
+    let frame = Frame{ complete: view.complete, items: own items }
+    let result: String!serde::SerializeError = json::serialize(frame)
+    if result.error != null {
+        return ""
+    }
+    return result
+}
