@@ -55,5 +55,5 @@ Se tomó la mediana de tres repeticiones en un Ryzen 5 8600G con Fedora 43. Se a
 
 El orden de lectura de los operandos podía cambiar el resultado de un cálculo. Si el lado derecho modificaba una estructura, el izquierdo a veces leía los datos ya modificados. Ahora el compilador lee primero el lado izquierdo. También se corrigieron errores en los bucles y en las copias desde la memoria de C.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.3.3) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
 {/article}

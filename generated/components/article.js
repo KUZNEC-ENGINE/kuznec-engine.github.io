@@ -42,6 +42,45 @@
     }
   }
 
+  const names = {kova:'Kova', sh:'Shell', toml:'TOML'}
+  const [copy, copied, failed] = {
+    ru: ['Скопировать код', 'Скопировано', 'Не удалось скопировать'],
+    en: ['Copy code', 'Copied', 'Could not copy'],
+    'es-AR': ['Copiar código', 'Copiado', 'No se pudo copiar']
+  }[document.documentElement.lang]
+  const template = document.getElementById('code-toolbar')
+  for (const code of document.querySelectorAll('.reading pre > code')) {
+    const pre = code.parentElement
+    const block = document.createElement('div')
+    block.className = 'code-block'
+    const bar = template.content.firstElementChild.cloneNode(true)
+    const language = code.className.match(/\blanguage-([^\s]+)/)?.[1]
+    bar.querySelector('.code-language').textContent = names[language] || language || ''
+    const button = bar.querySelector('button')
+    const status = bar.querySelector('[role=status]')
+    button.title = copy
+    button.setAttribute('aria-label', copy)
+    let timer
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        button.classList.add('copied')
+        status.textContent = copied
+      } catch {
+        button.classList.remove('copied')
+        status.textContent = failed
+        window.getSelection().selectAllChildren(code)
+      }
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        button.classList.remove('copied')
+        status.textContent = ''
+      }, 2000)
+    })
+    pre.before(block)
+    block.append(bar, pre)
+  }
+
   // Inline code has no language tag. Leave filenames and diagnostic messages alone.
   for (const code of document.querySelectorAll('.reading :not(pre) > code:not([class])')) {
     const text = code.textContent

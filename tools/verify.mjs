@@ -14,6 +14,12 @@ for (const file of html) {
   const page=await read(file)
   const route=file.slice(0,-10)
   const markdown=await read(route+'index.md')
+  const release=route.match(/news\/kova-(\d+-\d+-\d+)\/$/)
+  if(release){
+    const url='https://kovalang.org/changelog/#v'+release[1].replaceAll('-','.')
+    assert.ok(page.includes('href="'+url+'"'),file)
+    assert.ok(markdown.includes(']('+url+')'),route+'index.md')
+  }
   const home=prefixes.includes(route)
   const path=home?route+'index.md':route.slice(0,-1)+'.md'
   if(!home) {

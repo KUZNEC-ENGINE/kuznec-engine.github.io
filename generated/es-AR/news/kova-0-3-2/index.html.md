@@ -47,5 +47,5 @@ Si escribís un punto, `kova check` puede reemplazarlo por la flecha. La decisi�
 
 El equipo midió proyectos de entre unos cientos y 30.000 líneas en Linux x86-64. El gráfico muestra medias geométricas. Para quien usa el editor importa sobre todo la verificación posterior a un cambio. Pasó de 18,3 a 13,9 ms y la compilación de desarrollo después de editar bajó de 52,1 a 40,9 ms.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.3.2) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
 {/article}

@@ -22,6 +22,22 @@
 }
 .reading code { font-family:Consolas, "SFMono-Regular", "Liberation Mono", monospace; font-variant-ligatures:none }
 .reading pre { background:var(--code-bg); color:var(--code-ink) }
+.code-block { --inset:24px; background:var(--code-bg); border-radius:13px; margin:26px 0 }
+.code-block pre { margin:0; padding:14px var(--inset) 20px; border-radius:0 0 13px 13px }
+.code-toolbar {
+  display:flex; align-items:center; gap:8px; padding:4px calc(var(--inset) - 10px) 4px var(--inset);
+  color:var(--muted); font-size:14px; font-weight:700; user-select:none;
+  border-bottom:1px solid var(--rule);
+}
+.code-language { margin-right:auto }
+.code-copy { flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:9px }
+.code-copy svg { width:19px; height:19px }
+.code-copy:hover { background:var(--rule); color:var(--ink) }
+.code-copy:focus-visible { outline-offset:0 }
+.code-copy.copied { color:var(--code-type) }
+.code-copy:not(.copied) .check-icon, .code-copy.copied .copy-icon { display:none }
+.code-toolbar:has(.copied) [role=status] { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:560px) { .code-block { --inset:17px } }
 .syntax-keyword, .syntax-command { color:var(--code-keyword) }
 .syntax-operator, .syntax-option { color:var(--code-operator) }
 .syntax-call, .syntax-section { color:var(--code-call) }

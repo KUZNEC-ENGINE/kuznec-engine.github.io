@@ -46,5 +46,5 @@ xs[next(mut n)] = value
 
 Así conservás el orden anterior. Solo hay que revisar las asignaciones donde calcular un lado afecta al otro.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.2.0](https://github.com/kovalang-org/kova/releases/tag/v0.2.0)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.2.0) · [Kova 0.2.0](https://github.com/kovalang-org/kova/releases/tag/v0.2.0)
 {/article}

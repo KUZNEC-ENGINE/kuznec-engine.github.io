@@ -48,5 +48,5 @@ After launch the team identified an optimization bug. Comparing two structs fiel
 
 This affected ARM64 release builds on Linux and macOS. Development builds and x86-64 produced the correct result. The fix landed in Kova 0.2.0, so optimized ARM64 programs made with the first compiler should be rebuilt.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
+[Kova changelog](https://kovalang.org/changelog/#v0.1.0) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
 {/article}

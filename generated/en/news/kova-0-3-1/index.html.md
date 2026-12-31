@@ -56,5 +56,5 @@ The first three record the tool version, check the types and produce a developme
 
 Version 0.3.0 introduced Windows and WebAssembly. Just 46 minutes after that GitHub release, the team published 0.3.1 with a single fix. When moving from 0.2.0, review the [changes in 0.3.0](/en/news/kova-0-3-0/) as well.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
+[Kova changelog](https://kovalang.org/changelog/#v0.3.1) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
 {/article}

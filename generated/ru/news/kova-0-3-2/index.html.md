@@ -47,5 +47,5 @@ vertices->push(vertex)
 
 На Linux x86-64 команда Kova измерила проекты от нескольких сотен до 30 тысяч строк. На графике показано среднее геометрическое. Для работы в редакторе особенно интересен повторный запуск после правки. В этом режиме проверка ускорилась с 18,3 до 13,9 мс, а сборка для разработки — с 52,1 до 40,9 мс.
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.3.2) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
 {/article}

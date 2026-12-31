@@ -55,5 +55,5 @@ nexttitle: Kova 0.4.0 выходит на iOS и Android
 
 В старой версии на результат вычисления мог повлиять порядок чтения операндов. Если правая часть выражения меняла структуру, левая иногда получала уже изменённые данные. Теперь компилятор сначала читает левую часть. Исправлены также ошибки в циклах и при копировании данных из памяти C.
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.3.3) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
 {/article}

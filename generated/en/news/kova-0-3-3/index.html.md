@@ -55,5 +55,5 @@ These are medians of three runs on a Ryzen 5 8600G running Fedora 43. Builds had
 
 Operand order could affect the result of a calculation. When the right side of an expression changed a struct, the left side sometimes saw the updated data. The compiler now reads the left operand first. The release also fixes errors involving loops and copies from C memory.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
+[Kova changelog](https://kovalang.org/changelog/#v0.3.3) · [Kova 0.3.3](https://github.com/kovalang-org/kova/releases/tag/v0.3.3)
 {/article}

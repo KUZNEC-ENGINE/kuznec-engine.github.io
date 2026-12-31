@@ -29,7 +29,12 @@ for(const [lang,[heading,description]] of Object.entries(locales)){
  }
  const articles=slugs.map(slug=>{
   const file='news/'+slug+'/index.html.md'
-  const text=input(file).replace(/^<!-- servakov: .* -->\n/,'')
+  let text=input(file).replace(/^<!-- servakov: .* -->\n/,'')
+  const release=slug.match(/^kova-(\d+-\d+-\d+)$/)
+  if(release){
+   const section='https://kovalang.org/changelog/#v'+release[1].replaceAll('-','.')
+   text=text.replaceAll('https://kovalang.org/changelog.md',section)
+  }
   const iso=field(text,'iso')
   const time=Date.parse(iso+'T'+(times[slug]||'00:00:00')+'Z')
   const title=text.match(/^# (.+)$/m)[1]

@@ -59,5 +59,5 @@ Ahora podés leer CSV en memoria, procesar las filas y registrar mensajes en JSO
 
 Una compilación de producción con 0.3.3 podía leer un valor anterior después de escribir un campo. El equipo recomienda volver a compilar y desplegar los programas y las bibliotecas. Revisá también las importaciones. Después de `import std::http`, el tipo de la solicitud se escribe `http::Request`.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.4.0) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
 {/article}

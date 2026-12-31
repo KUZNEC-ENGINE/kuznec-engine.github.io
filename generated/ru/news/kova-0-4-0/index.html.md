@@ -59,5 +59,5 @@ kova check --target=macos-arm64
 
 Версия 0.3.3 иногда читала старое значение поля после записи в релизном режиме. Авторы рекомендуют пересобрать и заново развернуть программы и библиотеки. Заодно проверьте импорты. После `import std::http` тип запроса теперь пишется как `http::Request`.
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.4.0) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
 {/article}

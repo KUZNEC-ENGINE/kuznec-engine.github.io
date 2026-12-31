@@ -56,5 +56,5 @@ kova build --release
 
 В 0.3.0 появились Windows и WebAssembly. Уже через 46 минут после публикации этого релиза на GitHub вышла 0.3.1 с единственным исправлением. При переходе с 0.2.0 по-прежнему важно изучить [изменения в 0.3.0](/news/kova-0-3-0/).
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.3.1) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
 {/article}

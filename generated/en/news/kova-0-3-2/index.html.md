@@ -47,5 +47,5 @@ Write a dot here and `kova check` can replace it with an arrow. Choosing whether
 
 The team measured projects ranging from a few hundred to 30,000 lines on Linux x86-64. The plot shows geometric means. For an editor, the most relevant measurement is the next check after a change. That fell from 18.3 to 13.9 ms, while the development build after an edit went from 52.1 to 40.9 ms.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
+[Kova changelog](https://kovalang.org/changelog/#v0.3.2) · [Kova 0.3.2](https://github.com/kovalang-org/kova/releases/tag/v0.3.2)
 {/article}

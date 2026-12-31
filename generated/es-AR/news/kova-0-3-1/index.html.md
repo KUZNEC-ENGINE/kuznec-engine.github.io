@@ -56,5 +56,5 @@ Los tres primeros registran la versión, verifican los tipos y generan un ejecut
 
 La versión 0.3.0 incorporó Windows y WebAssembly. Apenas 46 minutos después de su publicación en GitHub salió 0.3.1 con una sola corrección. Si venís de 0.2.0, revisá también los [cambios de 0.3.0](/es-AR/news/kova-0-3-0/).
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.3.1) · [Kova 0.3.1](https://github.com/kovalang-org/kova/releases/tag/v0.3.1)
 {/article}

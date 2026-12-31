@@ -48,5 +48,5 @@ En la dirección opuesta, `import js` permite usar funciones del archivo `js.js`
 
 Con un millón de líneas, recompilar tras modificar una función pasó de 889 a 143 ms. Una compilación limpia de desarrollo todavía tarda 6,2 segundos. La primera mide la espera entre cambios y la segunda, el arranque desde cero. El equipo también informa un mayor uso de memoria al compilar desde cero y una caché más grande en proyectos extensos.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.3.0](https://github.com/kovalang-org/kova/releases/tag/v0.3.0)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.3.0) · [Kova 0.3.0](https://github.com/kovalang-org/kova/releases/tag/v0.3.0)
 {/article}

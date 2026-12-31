@@ -48,5 +48,5 @@ In the opposite direction, `import js` calls functions implemented in the packag
 
 At one million lines, rebuilding after a single edit fell from 889 to 143 ms. A clean development build still takes 6.2 seconds. The former measures the wait while iterating, the latter measures starting from scratch. The team also reports higher memory use for clean builds and a larger disk cache on big projects.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.3.0](https://github.com/kovalang-org/kova/releases/tag/v0.3.0)
+[Kova changelog](https://kovalang.org/changelog/#v0.3.0) · [Kova 0.3.0](https://github.com/kovalang-org/kova/releases/tag/v0.3.0)
 {/article}

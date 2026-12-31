@@ -9,3 +9,15 @@
     <button class="btn" disabled>{{meta.next}}<svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg></button>
   </nav>
 </article>
+<template id="code-toolbar">
+  <div class="code-toolbar">
+    <span class="code-language"></span>
+    <span role="status"></span>
+    <button type="button" class="code-copy">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="copy-icon"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/></g>
+        <path class="check-icon" d="m4 12 5 5L20 6"/>
+      </svg>
+    </button>
+  </div>
+</template>

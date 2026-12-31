@@ -48,5 +48,5 @@ Después del lanzamiento se detectó un error de optimización. Al comparar dos 
 
 El problema afectaba a los programas de producción para ARM64 en Linux y macOS. En desarrollo y en x86-64 el resultado era correcto. La solución llegó con Kova 0.2.0, así que conviene volver a compilar los programas optimizados para ARM64 que se generaron con la primera versión.
 
-[Historial de cambios de Kova](https://kovalang.org/changelog.md) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
+[Historial de cambios de Kova](https://kovalang.org/changelog/#v0.1.0) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
 {/article}

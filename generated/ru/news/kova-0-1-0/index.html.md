@@ -48,5 +48,5 @@ kova test
 
 Ошибка затронула релизные сборки под ARM64 на Linux и macOS. В режиме разработки и на x86-64 сравнение работало правильно. Исправление вошло в Kova 0.2.0, поэтому программы для ARM64, собранные с оптимизацией на первой версии, стоит пересобрать.
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.1.0) · [Kova 0.1.0](https://github.com/kovalang-org/kova/releases/tag/v0.1.0)
 {/article}

@@ -46,5 +46,5 @@ xs[next(mut n)] = value
 
 Здесь сохраняется прежний порядок. Правка понадобится только там, где вычисление индекса влияет на значение или наоборот.
 
-[Журнал изменений Kova](https://kovalang.org/changelog.md) · [Kova 0.2.0](https://github.com/kovalang-org/kova/releases/tag/v0.2.0)
+[Журнал изменений Kova](https://kovalang.org/changelog/#v0.2.0) · [Kova 0.2.0](https://github.com/kovalang-org/kova/releases/tag/v0.2.0)
 {/article}

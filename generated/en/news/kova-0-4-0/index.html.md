@@ -59,5 +59,5 @@ Kova can now parse CSV in memory, process the rows and log JSON to standard erro
 
 A release build made with 0.3.3 could read an outdated field after a write. The team recommends rebuilding and redeploying programs and libraries. Check imports too. After `import std::http`, the request type is now spelled `http::Request`.
 
-[Kova changelog](https://kovalang.org/changelog.md) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
+[Kova changelog](https://kovalang.org/changelog/#v0.4.0) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
 {/article}
