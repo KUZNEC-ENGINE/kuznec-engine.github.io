@@ -193,7 +193,7 @@ code{background:var(--panel);padding:1px 5px;border:1px solid var(--rule);border
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.reading pre{background:#151823;color:#f4dfcf;overflow:auto;line-height:1.55;border-radius:13px;padding:22px 24px;margin:26px 0}
+.reading pre{overflow:auto;line-height:1.55;border-radius:13px;padding:22px 24px;margin:26px 0}
 .reading pre code{padding:0;background:none;border:none}
 .reading li{margin:14px 0}
 .reading ul{padding-left:1.1em}

@@ -1,0 +1,31 @@
+.reading {
+  --code-bg:#151823;
+  --code-ink:#e3e7f2;
+  --code-keyword:#ff947a;
+  --code-operator:#d5a5ff;
+  --code-call:#ffda8b;
+  --code-type:#65e1ce;
+  --code-value:#94caff;
+  --code-string:#ace594;
+  --code-comment:#9ba6bc;
+}
+[data-theme=light] .reading {
+  --code-bg:#eeeff4;
+  --code-ink:#292e40;
+  --code-keyword:#ac301a;
+  --code-operator:#7937a1;
+  --code-call:#834900;
+  --code-type:#00665e;
+  --code-value:#175799;
+  --code-string:#386618;
+  --code-comment:#555e73;
+}
+.reading code { font-family:Consolas, "SFMono-Regular", "Liberation Mono", monospace; font-variant-ligatures:none }
+.reading pre { background:var(--code-bg); color:var(--code-ink) }
+.syntax-keyword, .syntax-command { color:var(--code-keyword) }
+.syntax-operator, .syntax-option { color:var(--code-operator) }
+.syntax-call, .syntax-section { color:var(--code-call) }
+.syntax-type, .syntax-key { color:var(--code-type) }
+.syntax-literal, .syntax-argument { color:var(--code-value) }
+.syntax-string { color:var(--code-string) }
+.syntax-comment { color:var(--code-comment) }
