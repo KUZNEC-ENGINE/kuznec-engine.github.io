@@ -23,7 +23,7 @@ Con el destino `browser-wasm`, el comando `kova run` inicia un servidor local y 
 
 ## Menos espera tras un cambio
 
-En una prueba en Linux con 50.000 líneas generadas, recompilar después de editar una función llevó 22 ms en vez de 52 ms. Los árboles de trabajo del mismo repositorio también comparten el código compilado. Eso ahorra tiempo al probar varias ramas.
+En una prueba en Linux con 50 000 líneas generadas, recompilar después de editar una función llevó 22 ms en vez de 52 ms. Los árboles de trabajo del mismo repositorio también comparten el código compilado. Eso ahorra tiempo al probar varias ramas.
 
 ## Qué incluye el soporte para Windows
 
@@ -46,7 +46,7 @@ En la dirección opuesta, `import js` permite usar funciones del archivo `js.js`
 
 ![Tiempos para recompilar un millón de líneas después de un cambio o en otro árbol de trabajo](/figures/k03-es-AR.svg)
 
-Con un millón de líneas, recompilar tras modificar una función pasó de 889 a 143 ms. Una compilación limpia de desarrollo todavía tarda 6,2 segundos. La primera mide la espera entre cambios y la segunda, el arranque desde cero. El equipo también informa un mayor uso de memoria al compilar desde cero y una caché más grande en proyectos extensos.
+Con un millón de líneas, recompilar tras modificar una función pasó de 889 a 143 ms. Una compilación limpia de desarrollo todavía tarda 6.2 segundos. La primera mide la espera entre cambios y la segunda, el arranque desde cero. El equipo también informa un mayor uso de memoria al compilar desde cero y una caché más grande en proyectos extensos.
 
 [Historial de cambios de Kova](https://kovalang.org/changelog/#v0.3.0) · [Kova 0.3.0](https://github.com/kovalang-org/kova/releases/tag/v0.3.0)
 {/article}

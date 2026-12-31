@@ -1,5 +1,29 @@
+// Shared by the reaction count and the interactive benchmark table.
+const articleNumbers = new Intl.NumberFormat('en-US', {maximumFractionDigits:4})
+function formatArticleNumber(value) {
+  return articleNumbers.format(value).replaceAll(',', '\u200a')
+}
+
 // Tokenize the rendered text, keeping whitespace and escaped HTML as text.
 (() => {
+  // U+200A permits line breaks. Keep each grouped number on one line.
+  const prose = document.createTreeWalker(document.querySelector('.reading'), NodeFilter.SHOW_TEXT)
+  const grouped = []
+  while (prose.nextNode()) {
+    const node = prose.currentNode
+    if (node.data.includes('\u200a') && !node.parentElement.closest('pre,code')) grouped.push(node)
+  }
+  for (const node of grouped) {
+    const parts = node.data.split(/(\d{1,3}(?:\u200a\d{3})+(?:\.\d+)?)/)
+    node.replaceWith(...parts.map((part, index) => {
+      if (index % 2 === 0) return part
+      const span = document.createElement('span')
+      span.className = 'number'
+      span.textContent = part
+      return span
+    }))
+  }
+
   const keywords = new Set((
     'let var const fn iterator struct enum interface test panics implements extends import ' +
     'pub export packed indirect unsafe if else match for in break continue return try lock ' +
@@ -135,7 +159,6 @@
     if (!api) return
     const slug = location.pathname.split('/').filter(Boolean).at(-1)
     const key = 'kuznec-like:' + slug
-    const numbers = new Intl.NumberFormat(document.documentElement.lang)
     like.title = likeLabel
     let state, busy = false
     async function sync(method = 'GET') {
@@ -158,7 +181,7 @@
             typeof snapshot.liked !== 'boolean') throw new Error('Invalid reaction state')
         state = snapshot
         like.setAttribute('aria-pressed', String(state.liked))
-        count.textContent = numbers.format(state.count)
+        count.textContent = formatArticleNumber(state.count)
         like.setAttribute('aria-label', likeLabel + ' · ' + count.textContent)
         like.hidden = false
       } catch (error) {

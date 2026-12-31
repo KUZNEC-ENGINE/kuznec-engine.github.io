@@ -22,6 +22,7 @@
 }
 .reading code { font-family:Consolas, "SFMono-Regular", "Liberation Mono", monospace; font-variant-ligatures:none }
 .reading pre { background:var(--code-bg); color:var(--code-ink) }
+.reading .number, .article-actions .like span, #chart td:not(:first-child) { white-space:nowrap }
 .code-block { --inset:24px; background:var(--code-bg); border-radius:13px; margin:26px 0 }
 .code-block pre { margin:0; padding:14px var(--inset) 20px; border-radius:0 0 13px 13px }
 .code-toolbar {

@@ -15,9 +15,9 @@ const text=(x,y,t,size=21,fill='#edf1fc',anchor='start',weight=500)=>`<text x="$
 const line=(x,y,X,Y,c='#343845',w=1)=>`<path d="M${x} ${y} L${X} ${Y}" fill="none" stroke="${c}" stroke-width="${w}"/>`
 const rect=(x,y,w,h,fill,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
 const locales=['ru','en','es-AR']
+const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:10}).replaceAll(',','\u200a')
 for(const [i,lang] of locales.entries()){
  const t=(ru,en,ar)=>[ru,en,ar][i]
- const num=x=>String(x).replace('.',i===1?'.':',')
  function save(name,h,s){
   fs.writeFileSync(join(out,name+'-'+lang+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${h}" viewBox="0 0 760 ${h}" font-family="Arial, sans-serif">${rect(0,0,760,h,'#151823',16)}${s}</svg>\n`)
  }

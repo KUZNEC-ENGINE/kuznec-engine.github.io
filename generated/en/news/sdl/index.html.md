@@ -47,7 +47,7 @@ Four `f32` values take 16 bytes. A packed `u32` color adds four. Three parts of 
 
 ![Median of seven checks, clean builds and rebuilds after a change](/figures/flight-en.svg)
 
-Ten Kova files contain 1,276 lines. Even with tests the source takes 48,600 bytes. Kova 0.3.1 starts reusing results in development at 64 KiB, above the size of this project. The difference between 536 and 527 ms is easy to overinterpret. The seven uncached release builds ranged from 523 to 611 ms.
+Ten Kova files contain 1 276 lines. Even with tests the source takes 48 600 bytes. Kova 0.3.1 starts reusing results in development at 64 KiB, above the size of this project. The difference between 536 and 527 ms is easy to overinterpret. The seven uncached release builds ranged from 523 to 611 ms.
 
 You need Direct3D 12 and Shader Model 6.0. Extract the entire archive and keep `SDL3.dll` and both DXIL files with the executable. Press Space to start, steer with the arrow keys or WASD, and press R to restart.
 

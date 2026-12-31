@@ -47,7 +47,7 @@ Cuatro valores `f32` ocupan 16 bytes. El color en un `u32` agrega otros cuatro. 
 
 ![Medianas de siete verificaciones, compilaciones limpias y recompilaciones](/figures/flight-es-AR.svg)
 
-Los diez archivos de Kova suman 1.276 líneas. Incluso con las pruebas ocupan 48.600 bytes. Kova 0.3.1 empieza a reutilizar resultados en desarrollo a partir de 64 KiB. El proyecto todavía no llega a ese tamaño. Conviene tomar con cautela la diferencia entre 536 y 527 ms. Las siete compilaciones limpias de producción tardaron entre 523 y 611 ms.
+Los diez archivos de Kova suman 1 276 líneas. Incluso con las pruebas ocupan 48 600 bytes. Kova 0.3.1 empieza a reutilizar resultados en desarrollo a partir de 64 KiB. El proyecto todavía no llega a ese tamaño. Conviene tomar con cautela la diferencia entre 536 y 527 ms. Las siete compilaciones limpias de producción tardaron entre 523 y 611 ms.
 
 Necesitás Direct3D 12 y Shader Model 6.0. Descomprimí el archivo completo y dejá `SDL3.dll` y los dos archivos DXIL junto al ejecutable. Usá la barra espaciadora para arrancar, las flechas o WASD para pilotear y R para volver a empezar.
 

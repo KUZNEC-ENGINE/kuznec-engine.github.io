@@ -35,6 +35,12 @@ for (const file of html) {
 }
 for(const prefix of prefixes){
   assert.match(await read(prefix+'index.html'),/<title>KUZNEC<\/title>/)
+  for(const ext of ['html','md']){
+    const flight=await read(prefix+'news/sdl/index.'+ext)
+    assert.ok(flight.includes('1\u200a276') && flight.includes('48\u200a600'),prefix+'sdl')
+    const bench=await read(prefix+'news/kova-0-3-3/index.'+ext)
+    assert.ok(bench.includes('207.7') && bench.includes('2.125'),prefix+'kova-0-3-3')
+  }
   assert.doesNotMatch(await read(prefix+'about/index.html'),/class="sky"|horizon\.webp/)
   const index=prefix+'news/index.html'
   const archive=await read(index)
@@ -57,6 +63,9 @@ const entries=[...(await read('llms.txt')).matchAll(/^[-] \[.*?\]\((.*?)\)/gm)].
 assert.equal(entries.length,expected.size)
 assert.deepEqual(new Set(entries),expected)
 for(const name of Object.keys(JSON.parse(await read('figures/speed.json')))){
-  for(const locale of [config.lang,...config.languages])await read('figures/'+name+'-'+locale+'.svg')
+  for(const locale of [config.lang,...config.languages]){
+    const figure=await read('figures/'+name+'-'+locale+'.svg')
+    assert.match(figure,/>0\.25×<\/text>/)
+  }
 }
 console.log(html.length,'HTML ·',aliases,'Markdown aliases ·',entries.length,'English entries')

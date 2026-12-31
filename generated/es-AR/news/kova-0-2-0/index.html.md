@@ -19,13 +19,13 @@ El equipo reemplazó el compilador escrito en Zig por uno hecho en Kova. Con una
 
 ## Cuánto cuesta compilar el compilador
 
-Según las mediciones del equipo, generar la versión de producción del propio compilador pasó de llevar 470 segundos a solo 12,8. El pico de memoria bajó de 9,10 a 1,68 GiB. Estas cifras corresponden a la compilación de Kova en particular.
+Según las mediciones del equipo, generar la versión de producción del propio compilador pasó de llevar 470 segundos a solo 12.8. El pico de memoria bajó de 9.10 a 1.68 GiB. Estas cifras corresponden a la compilación de Kova en particular.
 
-También hay mejoras para el trabajo diario. En una prueba con 16 árboles de trabajo de un proyecto de 50.000 líneas, las compilaciones incrementales ocuparon 35 MiB en vez de 72. La versión también corrige un error de comparación de campos en programas de producción para ARM64.
+También hay mejoras para el trabajo diario. En una prueba con 16 árboles de trabajo de un proyecto de 50 000 líneas, las compilaciones incrementales ocuparon 35 MiB en vez de 72. La versión también corrige un error de comparación de campos en programas de producción para ARM64.
 
 ## Por qué medir 16 copias de un proyecto
 
-El equipo hizo 20 cambios en cada árbol de trabajo y ejecutó las pruebas después de cada cambio. Los 320 ciclos en una máquina de 12 hilos tardaron 7,79 segundos, casi lo mismo que antes. La mejora principal fue reducir a la mitad el espacio para los resultados intermedios.
+El equipo hizo 20 cambios en cada árbol de trabajo y ejecutó las pruebas después de cada cambio. Los 320 ciclos en una máquina de 12 hilos tardaron 7.79 segundos, casi lo mismo que antes. La mejora principal fue reducir a la mitad el espacio para los resultados intermedios.
 
 La reutilización de resultados en desarrollo se activa para paquetes con al menos 64 KiB de código fuente. Para ver el efecto, compará `kova build` con `kova build --no-cache`. En un ejemplo chico puede que no veas ninguna diferencia.
 
@@ -33,7 +33,7 @@ La reutilización de resultados en desarrollo se activa para paquetes con al men
 
 ![Tiempo de CPU para formatear precios y pasar mensajes](/figures/k02-es-AR.svg)
 
-Otra prueba en Linux x86-64 muestra qué cambia al ejecutar un programa. Escribir cinco millones de líneas con una cantidad fija de decimales llevó 0,77 segundos de CPU en vez de 2,27. El intercambio de mensajes entre tareas en un mismo hilo de trabajo pasó de 3,81 a 1,23 segundos.
+Otra prueba en Linux x86-64 muestra qué cambia al ejecutar un programa. Escribir cinco millones de líneas con una cantidad fija de decimales llevó 0.77 segundos de CPU en vez de 2.27. El intercambio de mensajes entre tareas en un mismo hilo de trabajo pasó de 3.81 a 1.23 segundos.
 
 ## Un detalle al actualizar
 

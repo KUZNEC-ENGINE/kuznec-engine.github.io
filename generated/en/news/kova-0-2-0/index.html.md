@@ -21,7 +21,7 @@ The Kova team replaced the Zig compiler implementation with one written in Kova.
 
 The team measured a drop from 470 to 12.8 seconds for a release build of the compiler itself. Peak memory fell from 9.10 to 1.68 GiB. Those numbers describe the specific workload of building Kova.
 
-There are everyday gains too. With 16 worktrees of a 50,000-line project, incremental builds took 35 MiB of disk space rather than 72. This release also fixes a field comparison issue in ARM64 release programs.
+There are everyday gains too. With 16 worktrees of a 50 000-line project, incremental builds took 35 MiB of disk space rather than 72. This release also fixes a field comparison issue in ARM64 release programs.
 
 ## Why measure 16 copies of a project?
 

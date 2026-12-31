@@ -11,6 +11,15 @@ const jobs=JSON.parse(execFileSync(cli,['plan','.'],{cwd:root,encoding:'utf8'}))
 const source=file=>readFileSync(resolve(root,file),'utf8').replaceAll('\r\n','\n')
 const slugs=readdirSync(resolve(root,'pages/news'),{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>f.name)
 const field=(s,k)=>s.match(new RegExp('^'+k+': (.+)$','m'))[1]
+// Russian originals are read afresh. Translations already use the site's
+// notation, so a decimal like 2.125 must never be parsed as a grouped integer.
+function articleNumbers(markdown){
+ return markdown.replace(/```[\s\S]*?```|`[^`\n]*`|https?:\/\/\S+|\d+ тысяч строк|\d+(?:[ \u00a0\u202f]\d{3}\b)*(?:,\d+)?/g,part=>{
+  if(!/^\d/.test(part))return part
+  if(part.endsWith(' тысяч строк'))return part.replace(' тысяч','\u200a000')
+  return part.replace(/[ \u00a0\u202f]/g,'\u200a').replace(',','.')
+ })
+}
 // UTC publication times for entries sharing a calendar date.
 const times={'kova-0-3-0':'13:16:27','kova-0-3-1':'14:02:27',sdl:'17:02:11'}
 const locales={
@@ -30,6 +39,7 @@ for(const [lang,[heading,description]] of Object.entries(locales)){
  const articles=slugs.map(slug=>{
   const file='news/'+slug+'/index.html.md'
   let text=input(file).replace(/^<!-- servakov: .* -->\n/,'')
+  if(lang==='ru')text=articleNumbers(text)
   const release=slug.match(/^kova-(\d+-\d+-\d+)$/)
   if(release){
    const section='https://kovalang.org/changelog/#v'+release[1].replaceAll('-','.')

@@ -23,7 +23,7 @@ With the `browser-wasm` target, `kova run` starts a local server and `kova test`
 
 ## A shorter edit cycle
 
-On a generated 50,000-line Linux benchmark, rebuilding after editing one function took 22 ms, down from 52 ms. Git worktrees of the same repository now share compiled code too, saving time when testing several branches.
+On a generated 50 000-line Linux benchmark, rebuilding after editing one function took 22 ms, down from 52 ms. Git worktrees of the same repository now share compiled code too, saving time when testing several branches.
 
 ## What Windows support includes
 
