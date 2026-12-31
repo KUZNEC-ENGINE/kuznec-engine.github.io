@@ -1,4 +1,4 @@
-<!-- servakov: 0e3ffa1a317a8b7a51bb55c07468e372baa6d424a54d019d6b9e1fb3914a770b -->
+<!-- servakov: 98787814255293e57e8cda7da564008b4a87d5ab3cb2850fb1ba989f0a17bfeb -->
 ---
 title: Noticias — KUZNEC
 description: Todas las novedades del motor KUZNEC, el lenguaje Kova y la comunidad.
