@@ -1,0 +1,15 @@
+<section class="hero">
+  <div class="sky" aria-hidden="true">
+    <img src="/horizon.webp" width="2700" height="900" alt="" fetchpriority="high">
+    <img src="/ridge.webp" width="2700" height="900" alt="">
+    <img src="/terrain.webp" width="2700" height="900" alt="">
+    <canvas hidden></canvas>
+  </div>
+  <div class="wrap">
+    {{content}}
+    <div class="ctas">
+      <a class="btn primary" href="{{home}}about/">{{meta.how}} <svg aria-hidden="true" class="i-arrow"><use href="/icons.svg#arrow"/></svg></a>
+      <a class="btn secondary" href="https://github.com/KUZNEC-ENGINE"><svg aria-hidden="true" class="i-github"><use href="/icons.svg#github"/></svg> GitHub</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+<article class="reading">
+  <a class="back" href="{{home}}news/"><svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg> {{meta.back}}</a>
+  <div class="byline"><span>{{meta.tag}}</span> <time datetime="{{meta.iso}}">{{meta.published}}</time></div>
+  {{content}}
+  <nav class="pager" aria-label="{{meta.news}}">
+    <a class="btn" rel="prev" href="{{meta.prevurl}}" title="{{meta.prevtitle}}"><svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg>{{meta.previous}}</a>
+    <button class="btn" disabled><svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg>{{meta.previous}}</button>
+    <a class="btn" rel="next" href="{{meta.nexturl}}" title="{{meta.nexttitle}}">{{meta.next}}<svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg></a>
+    <button class="btn" disabled>{{meta.next}}<svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg></button>
+  </nav>
+</article>

@@ -1,0 +1,12 @@
+<figure id="chart">
+  <div class="modes" hidden>
+    <button type="button" aria-pressed="true" data-plot="JSON">JSON</button>
+    <button type="button" aria-pressed="false" data-plot="Terminal">Terminal</button>
+    <button type="button" aria-pressed="false" data-plot="Markdown">Markdown</button>
+  </div>
+  <div class="xy">{{content}}</div>
+  <table hidden>
+    <thead><tr><th></th><th></th><th></th></tr></thead>
+    <tbody aria-live="polite"></tbody>
+  </table>
+</figure>

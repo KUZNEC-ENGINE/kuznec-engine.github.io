@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import {readFile,readdir} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
+import {join,sep} from 'node:path'
+
+const root=fileURLToPath(new URL('../dist/public/',import.meta.url))
+const read=path=>readFile(join(root,path),'utf8')
+const config=JSON.parse(await readFile(new URL('../servakov.json',import.meta.url),'utf8'))
+const prefixes=['',...config.languages.map(s=>s+'/')]
+const html=(await readdir(root,{recursive:true})).map(file=>file.split(sep).join('/')).filter(f=>f.endsWith('index.html'))
+const expected=new Set()
+let aliases=0
+for (const file of html) {
+  const page=await read(file)
+  const route=file.slice(0,-10)
+  const markdown=await read(route+'index.md')
+  const home=prefixes.includes(route)
+  const path=home?route+'index.md':route.slice(0,-1)+'.md'
+  if(!home) {
+    assert.equal(await read(path),markdown,file)
+    aliases++
+  }
+  if(page.includes('<html lang="en">'))expected.add('/'+path)
+  assert.ok(markdown.startsWith('# ')&&!markdown.includes('{{'),file)
+  for(const [,url] of page.matchAll(/(?:src|href)="(\/[^"]*)"/g)){
+    const path=decodeURI(url.split('#')[0])
+    await read(path.endsWith('/')?path+'index.html':path)
+  }
+}
+for(const prefix of prefixes){
+  assert.match(await read(prefix+'index.html'),/<title>KUZNEC<\/title>/)
+  assert.doesNotMatch(await read(prefix+'about/index.html'),/class="sky"|horizon\.webp/)
+  const index=prefix+'news/index.html'
+  const archive=await read(index)
+  const routes=[...archive.matchAll(/<h3[^>]*><a href="([^"]+)"/g)].map(m=>m[1]).reverse()
+  const files=html.filter(f=>f.startsWith(prefix+'news/')&&f!==index)
+  assert.equal(routes.length,files.length)
+  assert.deepEqual(new Set(routes),new Set(files.map(f=>'/'+f.slice(0,-10))))
+  let last=''
+  for(const [i,url] of routes.entries()){
+    const page=await read(url+'index.html')
+    const date=page.match(/<time datetime="([^"]+)"/)[1]
+    assert.ok(date>=last,url)
+    last=date
+    for(const [rel,idx] of [['prev',i-1],['next',i+1]]){
+      assert.equal(page.match(new RegExp('rel="'+rel+'" href="([^"]*)"'))[1],routes[idx]||'',url)
+    }
+  }
+}
+const entries=[...(await read('llms.txt')).matchAll(/^[-] \[.*?\]\((.*?)\)/gm)].map(m=>m[1])
+assert.equal(entries.length,expected.size)
+assert.deepEqual(new Set(entries),expected)
+for(const name of Object.keys(JSON.parse(await read('figures/speed.json')))){
+  for(const locale of [config.lang,...config.languages])await read('figures/'+name+'-'+locale+'.svg')
+}
+console.log(html.length,'HTML ·',aliases,'Markdown aliases ·',entries.length,'English entries')

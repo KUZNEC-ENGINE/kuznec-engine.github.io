@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="108" viewBox="0 0 810 108" fill="#141619" role="img" aria-label="KUZNEC">
+  <g>
+    <path d="M0 10H46L78 42H156V54H138Q114 54 114 74L136 96V108H36V96L58 74V54C31 50 9 35 0 10Z"/>
+    <path fill="#E8452C" d="M50 0H156V32H82Z"/>
+  </g>
+  <g transform="translate(196 4)">
+    <path d="M0 0H24V38H33L62 0H91L51 48L92 100H62L33 60H24V100H0Z"/>
+    <path transform="translate(104)" d="M0 0H24V71L32 79H60L68 71V0H92V81L73 100H19L0 81Z"/>
+    <path transform="translate(212)" d="M0 0H88V18L33 79H88V100H-1V82L54 21H0Z"/>
+    <path transform="translate(316)" d="M0 100V0H23L70 61V0H93V100H71L23 38V100Z"/>
+    <path transform="translate(427)" d="M0 0H82V21H24V40H75V60H24V79H82V100H0Z"/>
+    <path transform="translate(523)" d="M0 19L19 0H72L91 19V37H67V29L59 21H32L24 29V71L32 79H59L67 71V63H91V81L72 100H19L0 81Z"/>
+  </g>
+</svg>

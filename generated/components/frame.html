@@ -1,0 +1,33 @@
+<script src="/theme.js"></script>
+<header><div class="wrap top">
+  <a href="{{home}}" class="brand"><img src="/kuznec-logo-light.svg" alt="KUZNEC" width="180" height="24"><img src="/kuznec-logo.svg" alt="KUZNEC" width="180" height="24"></a>
+  <nav id="nav" aria-label="{{meta.nav}}">
+    <a href="{{home}}about/">{{meta.about}}</a>
+    <a href="{{home}}news/">{{meta.news}}</a>
+    <details><summary>{{meta.tools}}<svg aria-hidden="true" class="i-down"><use href="/icons.svg#down"/></svg></summary>
+      <div class="pop">
+        <a href="{{home}}news/sdl/">{{meta.demo}}</a>
+        <a href="https://github.com/KUZNEC-ENGINE/KON">KON <svg aria-hidden="true" class="i-out"><use href="/icons.svg#out"/></svg></a>
+        <a href="https://github.com/KUZNEC-ENGINE/kova-zed">Kova for Zed <svg aria-hidden="true" class="i-out"><use href="/icons.svg#out"/></svg></a>
+      </div>
+    </details>
+    <a href="https://kovalang.org/">{{meta.kova}}<svg aria-hidden="true" class="i-out"><use href="/icons.svg#out"/></svg></a>
+  </nav>
+  <div class="controls">
+    <details class="locale"><summary aria-label="{{meta.lang}}"><svg aria-hidden="true" class="i-globe"><use href="/icons.svg#globe"/></svg>{{meta.code}}<svg aria-hidden="true" class="i-down"><use href="/icons.svg#down"/></svg></summary>
+      <div class="pop">
+        <a hreflang="ru" lang="ru" href="{{url.ru}}">Русский</a>
+        <a hreflang="en" lang="en" href="{{url.en}}">English</a>
+        <a hreflang="es-AR" lang="es-AR" href="{{url.es-AR}}">Arentino</a>
+      </div>
+    </details>
+    <button id="theme" aria-label="{{meta.theme}}" title="{{meta.theme}}"><svg aria-hidden="true" class="i-sun"><use href="/icons.svg#sun"/></svg><svg aria-hidden="true" class="i-moon"><use href="/icons.svg#moon"/></svg></button>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="{{meta.menu}}"><svg aria-hidden="true" class="i-menu"><use href="/icons.svg#menu"/></svg><svg aria-hidden="true" class="i-close"><use href="/icons.svg#close"/></svg></button>
+  </div>
+</div></header>
+<main>{{content}}</main>
+<footer><div class="wrap"><a href="{{home}}" class="brand"><img src="/kuznec-logo-light.svg" alt="KUZNEC" width="180" height="24"><img src="/kuznec-logo.svg" alt="KUZNEC" width="180" height="24"></a>
+  <a href="{{home}}about/">{{meta.about}}</a>
+  <a href="{{home}}news/">{{meta.news}}</a>
+  <a href="https://github.com/KUZNEC-ENGINE">GitHub <svg aria-hidden="true" class="i-out"><use href="/icons.svg#out"/></svg></a>
+</div></footer>

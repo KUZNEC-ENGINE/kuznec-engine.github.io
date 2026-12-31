@@ -1,0 +1,46 @@
+name: Publish KUZNEC
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build with ServaKov 0.4.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output servakov.tar.gz https://github.com/USBashka/ServaKov/releases/download/v0.4.0/ServaKov-linux-x86_64.tar.gz
+          echo '13e3b5952cd8ef63aa7b358d94138d688d4914289ebb56cb1ae7554ea2a406dd  servakov.tar.gz' | sha256sum --check
+          tar -xzf servakov.tar.gz ServaKov-linux-x86_64/servakov
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/ServaKov-linux-x86_64/servakov" build . --strict
+          node tools/verify.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

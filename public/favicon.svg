@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="#141619" role="img" aria-label="KUZNEC">
+  <style>
+    .body {fill:#161922;stroke:#ffffff80;stroke-width:6;paint-order:stroke}
+    @media (prefers-color-scheme:dark) { .body {fill:#fff;stroke:#16192280} }
+  </style>
+  <g transform="translate(2 26)">
+    <path class="body" d="M0 10H46L78 42H156V54H138Q114 54 114 74L136 96V108H36V96L58 74V54C31 50 9 35 0 10Z"/>
+    <path fill="#F24E30" d="M50 0H156V32H82Z"/>
+  </g>
+</svg>

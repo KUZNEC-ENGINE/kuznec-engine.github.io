@@ -1,0 +1,16 @@
+#chart{margin:32px 0;padding:16px;background:#151823;border-radius:16px;color:#edf1fc}
+#chart .modes{display:flex;justify-content:center;gap:4px;padding-top:6px}
+#chart button{padding:9px 18px;font-size:16px;font-weight:700;color:#c3c4d2;border-radius:9px}
+#chart button[aria-pressed="true"]{color:#fff;background:#b93720}
+#chart img{aspect-ratio:760/526;margin:0}
+#chart .xy p{margin:12px 0}
+#chart table{margin:0;color:#e3e5f3;border-color:#393c4e}
+#chart :is(td,th){border-color:#393c4e}
+#chart th{color:#bdc3d6}
+#chart tbody tr:first-child{color:#ff9272;font-weight:800}
+@media(max-width:560px){
+  #chart{margin-inline:-3vw;padding:9px}
+  #chart button{padding:9px 10px;font-size:14px}
+  #chart table{font-size:13px}
+  #chart :is(th,td){padding:8px 4px}
+}
