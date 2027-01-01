@@ -1,4 +1,4 @@
-<!-- servakov: 46a76fef449c1c85834e8bc2debf1c2e2496c0c6e499377be66712722062d775 -->
+<!-- servakov: 9b0da0d0646f8eb87e11145a1e55d76be417eb162a0852a13a879cae7972fdbf -->
 ---
 title: Kova 0.4.0 reaches iOS and Android — KUZNEC
 description: A mobile app can now call a library written in Kova.
@@ -58,6 +58,14 @@ Kova can now parse CSV in memory, process the rows and log JSON to standard erro
 ## Upgrading
 
 A release build made with 0.3.3 could read an outdated field after a write. The team recommends rebuilding and redeploying programs and libraries. Check imports too. After `import std::http`, the request type is now spelled `http::Request`.
+
+## Update on January 1, 2027
+
+Three more improvements landed on Kova's main branch after 0.4.0. They are intended for subsequent releases.
+
+- [Short substring searches](https://github.com/kovalang-org/kova/commit/79f79aed2a7054ac83aeb12dbcf6486430e892ac) are two to three times faster. In the author's x86-64 measurements, finding a six-byte string within 48 bytes takes 14 cycles, down from 49.
+- [Arena memory reclamation](https://github.com/kovalang-org/kova/commit/b1de35f6c6ca3f1a795f711adf786ff7bab23fb9) has been fixed. Unused pages are returned to the operating system after the configured delay, which matters for long-running applications.
+- [Quadratic complexity in checking loop conditions](https://github.com/kovalang-org/kova/commit/5cb2db87e1ba944f71bfd9ddc41f98a33ef474a6) has been eliminated. Previously, building a single file containing 5000 small functions with conditional loops took about seven seconds; splitting them into modules took under one second. Both layouts now take comparable time.
 
 [Kova changelog](https://kovalang.org/changelog/#v0.4.0) · [Kova 0.4.0](https://github.com/kovalang-org/kova/releases/tag/v0.4.0)
 {/article}
