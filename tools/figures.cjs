@@ -14,10 +14,10 @@ fs.writeFileSync(join(out,'speed.json'),JSON.stringify(data,null,2)+'\n')
 const text=(x,y,t,size=21,fill='#edf1fc',anchor='start',weight=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-weight="${weight}" font-size="${size}" fill="${fill}">${t}</text>`
 const line=(x,y,X,Y,c='#343845',w=1)=>`<path d="M${x} ${y} L${X} ${Y}" fill="none" stroke="${c}" stroke-width="${w}"/>`
 const rect=(x,y,w,h,fill,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
-const locales=['ru','en','es-AR']
+const locales=['ru','en','es-AR','ja']
 const num=x=>x.toLocaleString('en-US',{maximumFractionDigits:10}).replaceAll(',','\u200a')
 for(const [i,lang] of locales.entries()){
- const t=(ru,en,ar)=>[ru,en,ar][i]
+ const t=(ru,en,ar,ja)=>[ru,en,ar,ja][i]
  function save(name,h,s){
   fs.writeFileSync(join(out,name+'-'+lang+'.svg'),`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${h}" viewBox="0 0 760 ${h}" font-family="Arial, sans-serif">${rect(0,0,760,h,'#151823',16)}${s}</svg>\n`)
  }
@@ -32,8 +32,8 @@ for(const [i,lang] of locales.entries()){
    s+=line(95,y(n),711,y(n),n===1?'#8990a6':undefined)
    s+=text(82,y(n)+6,num(+n.toPrecision(2))+'×',18,'#bcc2d4','end')
   }
-  s+=text(38,33,'↑ '+t('Скорость сборки','Build speed','Velocidad de compilación'),22,colors.C,'start',700)
-  s+=text(707,503,t('Скорость выполнения','Run speed','Velocidad de ejecución')+' →',22,colors.C,'end',700)
+  s+=text(38,33,'↑ '+t('Скорость сборки','Build speed','Velocidad de compilación','ビルド速度'),22,colors.C,'start',700)
+  s+=text(707,503,t('Скорость выполнения','Run speed','Velocidad de ejecución','実行速度')+' →',22,colors.C,'end',700)
   for(const [lang,program,build,run] of rows){
    const px=x(run),py=y(build),c=colors[lang]
    let dx=16,dy=7
@@ -62,20 +62,20 @@ for(const [i,lang] of locales.entries()){
   })
   save(id,125+117*rows.length,s)
  }
- const ms=t('мс','ms','ms')
- bars('k02',t('Время работы программ','Program runtime','Tiempo de ejecución'),'0.1.0','0.2.0',[
-  [t('Вывод 5 млн строк с ценами','Formatting 5 million prices','Formateo de 5 millones de precios'),2.27,.77],
-  [t('Обмен сообщениями между задачами','Messages between tasks','Mensajes entre tareas'),3.81,1.23]
- ],t('с','s','s'))
- bars('k03',t('Сборка миллиона строк','Building a million lines','Compilación de un millón de líneas'),'0.2.0','0.3.0',[
-  [t('Правка одной функции','Editing one function','Cambio en una función'),889,143],
-  [t('Первый запуск в новом рабочем дереве','First build in a new worktree','Primera compilación en otro árbol de trabajo'),828,126]
+ const ms=t('мс','ms','ms','ms')
+ bars('k02',t('Время работы программ','Program runtime','Tiempo de ejecución','プログラムの実行時間'),'0.1.0','0.2.0',[
+  [t('Вывод 5 млн строк с ценами','Formatting 5 million prices','Formateo de 5 millones de precios','価格を500万行出力'),2.27,.77],
+  [t('Обмен сообщениями между задачами','Messages between tasks','Mensajes entre tareas','タスク間のメッセージ送信'),3.81,1.23]
+ ],t('с','s','s','秒'))
+ bars('k03',t('Сборка миллиона строк','Building a million lines','Compilación de un millón de líneas','100万行のビルド'),'0.2.0','0.3.0',[
+  [t('Правка одной функции','Editing one function','Cambio en una función','関数を一つ変更した後'),889,143],
+  [t('Первый запуск в новом рабочем дереве','First build in a new worktree','Primera compilación en otro árbol de trabajo','新しい作業ツリーでの初回ビルド'),828,126]
  ],ms)
- bars('k032',t('От проверки до сборки','From check to build','De la verificación a la compilación'),'0.3.1','0.3.2',[
+ bars('k032',t('От проверки до сборки','From check to build','De la verificación a la compilación','チェックからビルドまで'),'0.3.1','0.3.2',[
   ['kova check',34.5,27.5],['kova build',96.3,64.6],['kova build --release',129.6,114.6]
  ],ms)
- bars('flight',t('Сборка «Небесной почты»','Building Sky Mail','Compilación de Correo aéreo'),t('Разработка','Development','Desarrollo'),t('Релиз','Release','Producción'),[
-  ['kova check',119,126],['kova build --no-cache',528,536],[t('После изменения скорости','After changing speed','Después de cambiar la velocidad'),541,527]
+ bars('flight',t('Сборка «Небесной почты»','Building Sky Mail','Compilación de Correo aéreo','『空の郵便屋さん』のビルド'),t('Разработка','Development','Desarrollo','開発用'),t('Релиз','Release','Producción','リリース用'),[
+  ['kova check',119,126],['kova build --no-cache',528,536],[t('После изменения скорости','After changing speed','Después de cambiar la velocidad','速度を変更した後'),541,527]
  ],ms)
  function flow(id,heading,source,left,right){
   let s=text(380,49,heading,27,'#edf1fc','middle',700)
@@ -88,7 +88,7 @@ for(const [i,lang] of locales.entries()){
   }
   save(id,360,s)
  }
- flow('k04',t('Один пакет для двух платформ','One package, two platforms','Un paquete para dos plataformas'),'export c fn',['iOS','XCFramework'],['Android','.h    ·    .so    ·    .a'])
- flow('k031',t('Сборка одного и того же цикла','Building the same loop','Compilación del mismo bucle'),'Map / Set  ·  --release',['0.2.0   /   0.3.0','InvalidGraph'],['0.3.1',t('Сборка завершена','Build complete','Compilación correcta')])
- flow('k01',t('Владение данными','Data ownership','Propiedad de los datos'),'String',['own',t('Передать значение','Move the value','Transferir el valor')],['.clone()',t('Создать копию','Create a copy','Crear una copia')])
+ flow('k04',t('Один пакет для двух платформ','One package, two platforms','Un paquete para dos plataformas','一つのパッケージで両OSに対応'),'export c fn',['iOS','XCFramework'],['Android','.h    ·    .so    ·    .a'])
+ flow('k031',t('Сборка одного и того же цикла','Building the same loop','Compilación del mismo bucle','同じループのビルド結果'),'Map / Set  ·  --release',['0.2.0   /   0.3.0','InvalidGraph'],['0.3.1',t('Сборка завершена','Build complete','Compilación correcta','ビルド成功')])
+ flow('k01',t('Владение данными','Data ownership','Propiedad de los datos','データの所有権'),'String',['own',t('Передать значение','Move the value','Transferir el valor','所有権を移す')],['.clone()',t('Создать копию','Create a copy','Crear una copia','コピーを作る')])
 }

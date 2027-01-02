@@ -71,6 +71,7 @@ function formatArticleNumber(value) {
   const [copy, copied, failed] = {
     ru: ['Скопировать код', 'Скопировано', 'Не удалось скопировать'],
     en: ['Copy code', 'Copied', 'Could not copy'],
+    ja: ['コードをコピー', 'コピーしました', 'コピーできませんでした'],
     'es-AR': ['Copiar código', 'Copiado', 'No se pudo copiar']
   }[document.documentElement.lang]
   const template = document.getElementById('code-toolbar')
@@ -121,6 +122,7 @@ function formatArticleNumber(value) {
     const [likeLabel, shareLabel, linkCopied, linkLabel, retry, limited] = {
       ru: ['Нравится', 'Поделиться', 'Ссылка скопирована', 'Ссылка на статью', 'Не удалось загрузить лайки. Попробуйте ещё раз.', 'Подождите минуту и попробуйте ещё раз.'],
       en: ['Like', 'Share', 'Link copied', 'Article link', 'Could not load likes. Try again.', 'Wait a minute and try again.'],
+      ja: ['いいね', '共有', 'リンクをコピーしました', '記事のリンク', 'いいねの件数を取得できませんでした。もう一度お試しください。', '1分ほど待ってからもう一度お試しください。'],
       'es-AR': ['Me gusta', 'Compartir', 'Enlace copiado', 'Enlace al artículo', 'No se pudieron cargar los Me gusta. Volvé a intentarlo.', 'Esperá un minuto y volvé a intentarlo.']
     }[document.documentElement.lang]
     const share = actions.querySelector('.share')

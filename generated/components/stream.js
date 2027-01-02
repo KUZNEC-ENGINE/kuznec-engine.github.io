@@ -7,6 +7,7 @@ async function startStream(panel) {
   const [play, pause, restart, step, speed, token, scene, objects, ready] = {
     ru: ['Пуск','Пауза','Сначала','Следующий токен','Скорость','Токен','Сцена','Объекты','Сцена готова'],
     en: ['Play','Pause','Restart','Next token','Speed','Token','Scene','Objects','Scene complete'],
+    ja: ['再生','一時停止','最初から再生','次のトークン','再生速度','トークン','シーン','オブジェクト','シーン完成'],
     'es-AR': ['Reproducir','Pausar','Reiniciar','Siguiente token','Velocidad','Token','Escena','Objetos','Escena lista']
   }[document.documentElement.lang]
   const {instantiate} = await import('/kon/app.js')

@@ -21,6 +21,7 @@ for(const token of scene.match(/\s*(?:"[^"]*"|\w+(?:\.\d+)?|\S)/g)){
 assert.deepEqual(ids,['pine_01','pine_02','pine_03','rocks','pine_04','sun'])
 assert.equal(buffer,scene)
 const config=JSON.parse(await readFile(new URL('../servakov.json',import.meta.url),'utf8'))
+const locales=[config.lang,...config.languages]
 const prefixes=['',...config.languages.map(s=>s+'/')]
 const html=(await readdir(root,{recursive:true})).map(file=>file.split(sep).join('/')).filter(f=>f.endsWith('index.html'))
 const expected=new Set()
@@ -29,6 +30,18 @@ for (const file of html) {
   const page=await read(file)
   const route=file.slice(0,-10)
   const markdown=await read(route+'index.md')
+  const prefix=prefixes.find(p=>p && route.startsWith(p)) || ''
+  const relative=route.slice(prefix.length)
+  assert.ok(page.includes('<html lang="'+locales[prefixes.indexOf(prefix)]+'">'),file)
+  for(const [i,lang] of locales.entries()){
+    const url='/'+prefixes[i]+relative
+    assert.ok(page.includes('rel="alternate" hreflang="'+lang+'" href="'+url+'"'),file+' alternate '+lang)
+    assert.ok(page.includes('<a hreflang="'+lang+'" lang="'+lang+'" href="'+url+'"'),file+' menu '+lang)
+  }
+  if(prefix==='ja/'){
+    assert.match(markdown,/^# .*?[ぁ-んァ-ン一-龠]/,file)
+    assert.doesNotMatch(markdown,/\/figures\/[^)]+-(?:ru|en|es-AR)\.svg/,file)
+  }
   const release=route.match(/news\/kova-(\d+-\d+-\d+)\/$/)
   if(release){
     const url='https://kovalang.org/changelog/#v'+release[1].replaceAll('-','.')
@@ -88,7 +101,7 @@ const entries=[...(await read('llms.txt')).matchAll(/^[-] \[.*?\]\((.*?)\)/gm)].
 assert.equal(entries.length,expected.size)
 assert.deepEqual(new Set(entries),expected)
 for(const name of Object.keys(JSON.parse(await read('figures/speed.json')))){
-  for(const locale of [config.lang,...config.languages]){
+  for(const locale of locales){
     const figure=await read('figures/'+name+'-'+locale+'.svg')
     assert.match(figure,/>0\.25×<\/text>/)
   }

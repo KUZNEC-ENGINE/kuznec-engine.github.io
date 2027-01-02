@@ -3,6 +3,7 @@ async function setupChart(chart) {
   const labels = {
     ru: ['Программа', 'Сборка', 'Выполнение', 'Терминал', 'Скорость относительно C'],
     en: ['Program', 'Build', 'Run', 'Terminal', 'Speed relative to C'],
+    ja: ['プログラム', 'ビルド', '実行', '端末', 'Cを基準とした相対速度'],
     'es-AR': ['Programa', 'Compilación', 'Ejecución', 'Terminal', 'Velocidad con respecto a C']
   }[language]
   const buttons = [...chart.querySelectorAll('button')]

@@ -28,6 +28,7 @@ const times={
 const locales={
  ru:['Новости','Все публикации о движке KUZNEC, языке Kova и сообществе.'],
  en:['News','All updates on the KUZNEC engine, the Kova language and the community.'],
+ ja:['ニュース','KUZNECエンジン、プログラミング言語Kova、コミュニティの最新情報をお届けします。'],
  'es-AR':['Noticias','Todas las novedades del motor KUZNEC, el lenguaje Kova y la comunidad.']
 }
 const outputs=[]
