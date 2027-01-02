@@ -130,8 +130,8 @@ function formatArticleNumber(value) {
     const count = like.querySelector('span')
     const status = actions.querySelector('[role=status]')
     const link = actions.querySelector('input')
-    // Unlike the other translations, Russian has no language prefix.
-    const url = location.origin + location.pathname + (document.documentElement.lang === 'ru' ? '?lang=ru' : '')
+    // The unprefixed route lets the recipient's browser choose the translation.
+    const url = document.querySelector('link[rel="alternate"][hreflang="ru"]').href
     let timer
     function message(text) {
       clearTimeout(timer)
