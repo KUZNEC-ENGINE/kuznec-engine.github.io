@@ -4,7 +4,7 @@ title: KUZNEC
 description: KUZNEC is a general-purpose engine built with Kova and SDL3. We’re building it so you can define the laws of your world in your own words.
 ---
 {hero}
-# Be the creator **of your worlds**
+# Be the demiurge **of your worlds**
 
 KUZNEC is a general-purpose engine built with Kova and SDL3. We’re building it so you can define the laws of your world in your own words.
 {/hero}
