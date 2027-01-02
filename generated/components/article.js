@@ -130,7 +130,8 @@ function formatArticleNumber(value) {
     const count = like.querySelector('span')
     const status = actions.querySelector('[role=status]')
     const link = actions.querySelector('input')
-    const url = location.origin + location.pathname
+    // Unlike the other translations, Russian has no language prefix.
+    const url = location.origin + location.pathname + (document.documentElement.lang === 'ru' ? '?lang=ru' : '')
     let timer
     function message(text) {
       clearTimeout(timer)

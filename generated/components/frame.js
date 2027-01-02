@@ -35,10 +35,26 @@ document.addEventListener('keydown', event => {
     menu.focus()
   }
 })
+// Russian has no path prefix. Keep it selectable even if storage is blocked.
+if (root.lang === 'ru' && new URLSearchParams(location.search).get('lang') === 'ru') {
+  for (const link of document.querySelectorAll('a[href^="/"]:not([hreflang])')) {
+    const url = new URL(link.href)
+    url.searchParams.set('lang', 'ru')
+    link.href = url.href
+  }
+}
 for (const link of document.querySelectorAll('.locale a')) {
   if (link.lang === root.lang) link.setAttribute('aria-current', 'page')
   link.addEventListener('click', () => {
-    link.search = location.search
-    if (location.hash === '#news') link.hash = '#news'
+    const url = new URL(link.href)
+    url.search = location.search
+    if (url.searchParams.get('lang') === 'ru') url.searchParams.delete('lang')
+    url.hash = location.hash
+    try {
+      localStorage.setItem('kuznec-language', link.lang)
+    } catch {
+      if (link.lang === 'ru') url.searchParams.set('lang', 'ru')
+    }
+    link.href = url.href
   })
 }

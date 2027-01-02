@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {join,sep} from 'node:path'
+import {runInNewContext} from 'node:vm'
 
 const root=fileURLToPath(new URL('../dist/public/',import.meta.url))
 const read=path=>readFile(join(root,path),'utf8')
@@ -23,6 +24,29 @@ assert.equal(buffer,scene)
 const config=JSON.parse(await readFile(new URL('../servakov.json',import.meta.url),'utf8'))
 const locales=[config.lang,...config.languages]
 const prefixes=['',...config.languages.map(s=>s+'/')]
+const preferences=await read('preferences.js')
+const origin='https://kuznec-engine.github.io'
+const links=locales.map((hreflang,i)=>({hreflang,href:origin+'/'+prefixes[i]+'news/kon/'}))
+function landing(languages,saved,lang='ru',search='?tag=engine'){
+  let destination
+  runInNewContext(preferences,{
+    URL,URLSearchParams,navigator:{languages},
+    document:{documentElement:{lang},querySelectorAll:()=>links},
+    localStorage:{getItem:key=>key==='kuznec-language'?saved:null},
+    location:{search,hash:'#stream',replace:url=>{destination=url}}
+  })
+  return destination
+}
+for(const lang of ['ru-RU','uk-UA','be','rue'])assert.equal(landing([lang,'en']),undefined)
+for(const lang of ['es','es-ES','es-MX','es-AR']){
+  assert.equal(landing([lang]),origin+'/es-AR/news/kon/?tag=engine#stream')
+}
+assert.equal(landing(['fr','ja-JP']),origin+'/ja/news/kon/?tag=engine#stream')
+assert.equal(landing(['de-DE']),origin+'/en/news/kon/?tag=engine#stream')
+assert.equal(landing(['en'],'ru'),undefined)
+assert.equal(landing(['ru'],'ja'),origin+'/ja/news/kon/?tag=engine#stream')
+assert.equal(landing(['en'],'ru','ja'),undefined)
+assert.equal(landing(['en'],null,'ru','?lang=ru'),undefined)
 const html=(await readdir(root,{recursive:true})).map(file=>file.split(sep).join('/')).filter(f=>f.endsWith('index.html'))
 const expected=new Set()
 let aliases=0
@@ -30,6 +54,7 @@ for (const file of html) {
   const page=await read(file)
   const route=file.slice(0,-10)
   const markdown=await read(route+'index.md')
+  assert.match(page,/<body>\s*<script src="\/preferences\.js"><\/script>/,file)
   const prefix=prefixes.find(p=>p && route.startsWith(p)) || ''
   const relative=route.slice(prefix.length)
   assert.ok(page.includes('<html lang="'+locales[prefixes.indexOf(prefix)]+'">'),file)
